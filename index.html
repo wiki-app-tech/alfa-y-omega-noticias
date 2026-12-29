@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfa y Omega Noticias — Portal Digital</title>
+  <meta name="description" content="Alfa y Omega Noticias: portal de acceso rápido a noticias locales, nacionales, economía, tecnología, cultura y deportes." />
+  <meta property="og:title" content="Alfa y Omega Noticias" />
+  <meta property="og:description" content="Información clara, actual y verificada de principio a fin." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f2342" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Barra superior de utilidad -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="fecha-actual" class="topbar-date">Cargando fecha...</span>
+        <span class="topbar-sep" aria-hidden="true">•</span>
+        <span id="edicion-sitio">Edición Digital</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-guardadas-top" class="topbar-btn" type="button" aria-label="Ver noticias guardadas">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Guardadas</span>
+          <span id="contador-guardadas" class="badge-count">0</span>
+        </button>
+        <button id="btn-tema" class="topbar-btn" type="button" aria-label="Cambiar tema claro u oscuro">
+          <svg id="icono-tema" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="texto-tema">Modo oscuro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera editorial -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#inicio" id="logo-inicio" class="brand" aria-label="Alfa y Omega Noticias - Inicio">
+        <span class="brand-emblem" aria-hidden="true">ΑΩ</span>
+        <span class="brand-text">
+          <span class="brand-title">Alfa y Omega <em>Noticias</em></span>
+          <span id="lema-sitio" class="brand-tagline">Información clara, actual y verificada de principio a fin</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <form class="search-box" role="search" onsubmit="return false;">
+          <label for="buscador" class="sr-only">Buscar noticias</label>
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="buscador" type="search" placeholder="Buscar noticias, temas o autores..." autocomplete="off" />
+          <button id="btn-limpiar-busqueda" class="search-clear" type="button" aria-label="Limpiar búsqueda" hidden>&times;</button>
+        </form>
+        <button id="btn-menu-movil" class="menu-toggle" type="button" aria-label="Abrir menú de secciones" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación de secciones -->
+    <nav id="nav-categorias" class="cat-nav" aria-label="Secciones de noticias">
+      <div class="container cat-nav-inner" id="lista-categorias">
+        <!-- Generado dinámicamente -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Cinta de último momento -->
+  <section class="ticker-bar" aria-label="Último momento">
+    <div class="container ticker-inner">
+      <span class="ticker-label">Último momento</span>
+      <div class="ticker-viewport">
+        <p id="ticker-texto" class="ticker-text">Cargando titulares...</p>
+      </div>
+      <div class="ticker-controls">
+        <button id="ticker-prev" class="ticker-btn" type="button" aria-label="Titular anterior">&#8249;</button>
+        <button id="ticker-next" class="ticker-btn" type="button" aria-label="Titular siguiente">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main id="contenido-principal" class="container main-content">
+    <!-- Accesos rápidos -->
+    <section class="quick-access" aria-label="Acceso rápido">
+      <div id="grid-accesos" class="quick-grid">
+        <!-- Generado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- Portada: Noticia destacada + Más leídas -->
+    <section id="seccion-portada" class="hero-layout" aria-label="Portada principal">
+      <div id="hero-destacada" class="hero-featured">
+        <!-- Generado dinámicamente -->
+      </div>
+
+      <aside class="sidebar-panel" aria-label="Lo más leído">
+        <div class="section-heading compact">
+          <h2>Lo más leído</h2>
+          <span class="heading-rule"></span>
+        </div>
+        <ol id="lista-mas-leidas" class="trending-list">
+          <!-- Generado dinámicamente -->
+        </ol>
+      </aside>
+    </section>
+
+    <!-- Listado de noticias -->
+    <section class="news-section" aria-label="Noticias recientes">
+      <div class="section-header-bar">
+        <div class="section-heading">
+          <h2 id="titulo-seccion">Todas las noticias</h2>
+          <span id="contador-resultados" class="results-pill">0 artículos</span>
+        </div>
+        <div class="section-filters">
+          <button id="btn-reset-filtros" class="btn-ghost" type="button" hidden>Ver todas</button>
+        </div>
+      </div>
+
+      <div id="grid-noticias" class="news-grid">
+        <!-- Generado dinámicamente -->
+      </div>
+
+      <div id="estado-vacio" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">ΑΩ</div>
+        <h3>No encontramos noticias con ese filtro</h3>
+        <p>Probá con otra palabra clave o volvé a explorar todas las secciones disponibles.</p>
+        <button id="btn-vaciar-filtros" class="btn-primary" type="button">Mostrar todas las noticias</button>
+      </div>
+    </section>
+
+    <!-- Bloque de suscripción / contacto editorial -->
+    <section id="contacto" class="cta-banner" aria-label="Contacto y actualizaciones">
+      <div class="cta-content">
+        <span class="cta-eyebrow">Redacción Alfa y Omega</span>
+        <h2>¿Tenés una noticia, comunicado o sugerencia?</h2>
+        <p>Recibimos información comunitaria, gacetillas y consultas para nuestra edición digital. También podés mantener este sitio actualizado directamente desde GitHub.</p>
+      </div>
+      <div class="cta-actions">
+        <a id="enlace-correo" href="mailto:redaccion@alfayomeganoticias.com" class="btn-primary">Escribir a la Redacción</a>
+        <a href="https://github.com/wiki-app-tech/alfa-y-omega-noticias" target="_blank" rel="noopener noreferrer" class="btn-secondary">Ver repositorio en GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-emblem small" aria-hidden="true">ΑΩ</div>
+        <div>
+          <strong>Alfa y Omega Noticias</strong>
+          <p id="footer-lema">Información clara, actual y verificada de principio a fin.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://github.com/wiki-app-tech/alfa-y-omega-noticias" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="anio-actual">2026</span> Alfa y Omega Noticias. Publicado en GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- Modal de lectura de artículo -->
+  <div id="modal-articulo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-card">
+      <div class="modal-topbar">
+        <span id="modal-categoria" class="cat-badge">Sección</span>
+        <div class="modal-topbar-actions">
+          <button id="modal-guardar" class="icon-btn" type="button" aria-label="Guardar artículo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span id="modal-guardar-texto">Guardar</span>
+          </button>
+          <button id="modal-compartir" class="icon-btn" type="button" aria-label="Compartir enlace del artículo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Compartir</span>
+          </button>
+          <button id="modal-cerrar" class="close-btn" type="button" aria-label="Cerrar artículo">&times;</button>
+        </div>
+      </div>
+
+      <article class="modal-body">
+        <div id="modal-cover" class="modal-cover"></div>
+        <h1 id="modal-titulo" class="modal-title"></h1>
+        <p id="modal-bajada" class="modal-lead"></p>
+        <div id="modal-meta" class="article-meta"></div>
+        <div id="modal-contenido" class="article-prose"></div>
+        <div id="modal-etiquetas" class="tag-list"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
