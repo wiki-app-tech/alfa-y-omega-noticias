@@ -700,13 +700,13 @@
     const pharmWrap = document.getElementById('ind-pharmacy-wrap');
     if (state.pharmacies.status === 'error') {
       pharmWrap.innerHTML = `
-        <div class="indicator-slot alert-critical" style="justify-content:space-between;">
-          <div class="indicator-text">
+        <button id="btn-retry-pharm" class="indicator-slot alert-critical" type="button" title="${esc(state.pharmacies.error)} · Tocá para reintentar">
+          <svg class="icon tone-critical" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="indicator-text">
             <span class="indicator-label tone-critical">Farmacia · ${esc(pharmCityName)}</span>
-            <span class="indicator-value" style="font-size:var(--font-size-12);">${esc(state.pharmacies.error)}</span>
-          </div>
-          <button id="btn-retry-pharm" class="tool-btn" type="button" style="background:var(--color-alert-critical);color:#fff;border-color:var(--color-alert-critical);">Reintentar</button>
-        </div>`;
+            <span class="indicator-value">${esc(state.pharmacies.error)} · Reintentar</span>
+          </span>
+        </button>`;
       document.getElementById('btn-retry-pharm')?.addEventListener('click', loadPharmacies);
     } else {
       const activePharm = getActivePharmacyForCity();
@@ -912,7 +912,7 @@
             .map(
               (c) => `
             <div style="background:var(--color-surface-elevated);border:1px solid var(--color-border-subtle);border-radius:10px;padding:0.7rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;margin-top:0.45rem;">
-              <div style="min-width:220px;flex:1;">
+              <div style="min-width:0;flex:1 1 200px;">
                 <div style="font-size:var(--font-size-14);font-weight:600;">${esc(c.title)}</div>
                 <div style="font-size:var(--font-size-12);color:var(--color-text-secondary);">${esc(c.issuer)} · ${esc(CITY_LABELS[c.city])} · Reglas: ${esc((c.matchedKeywords || []).join(', '))}</div>
               </div>
@@ -1405,8 +1405,8 @@
                     .map(
                       (a) => `
                     <article class="compact-card" data-open-id="${esc(a.id)}">
-                      <div style="display:flex;justify-content:space-between;gap:0.75rem;">
-                        <div>
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.65rem;">
+                        <div style="min-width:0;flex:1 1 200px;">
                           <h3 class="compact-title">${esc(a.cleanTitle)}</h3>
                           <p style="margin:0.25rem 0 0;font-size:var(--font-size-12);color:var(--color-text-secondary);">${esc(a.fuente)} · ${esc(formatCompactTime(a.fecha))}</p>
                         </div>
@@ -1442,10 +1442,10 @@
             <h2 class="section-title">Directorio de Fuentes (${state.directory.length})</h2>
             <p class="section-subtitle">Medios locales, organismos oficiales, nacionales e internacionales</p>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
             <button id="dir-group-city" class="tool-btn ${state.directoryGroupBy === 'city' ? 'active' : ''}" type="button">Por ciudad</button>
             <button id="dir-group-cat" class="tool-btn ${state.directoryGroupBy === 'category' ? 'active' : ''}" type="button">Por categoría</button>
-            <input id="dir-search" class="input-field" type="search" value="${esc(state.directoryQuery)}" placeholder="Buscar fuente..." />
+            <input id="dir-search" class="input-field" style="min-width:0;flex:1 1 160px;" type="search" value="${esc(state.directoryQuery)}" placeholder="Buscar fuente..." />
             <button id="btn-back-home-dir" class="tool-btn" type="button">Portada</button>
           </div>
         </div>
@@ -1504,7 +1504,7 @@
       .join('');
 
     document.getElementById('reader-body').innerHTML = `
-      <h1 id="reader-title" style="margin:0 0 0.6rem;font-size:var(--font-size-24);font-weight:700;line-height:1.3;">${esc(toSentenceCase(art.titulo))}</h1>
+      <h1 id="reader-title" style="margin:0 0 0.6rem;font-size:clamp(1.2rem,4.5vw,1.5rem);font-weight:700;line-height:1.3;overflow-wrap:anywhere;">${esc(toSentenceCase(art.titulo))}</h1>
       <p style="margin:0 0 1rem;font-size:var(--font-size-16);color:var(--color-text-secondary);">${esc(cleanText(art.bajada || ''))}</p>
       <div style="margin-bottom:1rem;padding:0.75rem 0;border-top:1px solid var(--color-border-subtle);border-bottom:1px solid var(--color-border-subtle);font-size:var(--font-size-12);color:var(--color-text-secondary);">
         Por <strong>${esc(art.autor || 'Redacción')}</strong> · ${esc(CITY_LABELS[art.ciudad || 'all'])}
