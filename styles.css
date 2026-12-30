@@ -1266,6 +1266,167 @@ time, .tabular-nums { font-variant-numeric: tabular-nums; }
   background-color: var(--color-surface-elevated);
 }
 
+/* ==========================================================================
+   Tapas de Revistas · Vuelos y Cruceros · Medios
+   ========================================================================== */
+
+.revista-cover {
+  width: 100%;
+  height: 100%;
+  padding: 0.9rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--gradient-hero-2);
+  color: var(--color-text-on-brand);
+  position: relative;
+}
+
+.revista-cover.cat-economia { background: var(--gradient-hero-1); }
+.revista-cover.cat-cultura { background: var(--gradient-hero-3); }
+.revista-cover.cat-ciencia { background: var(--gradient-hero-4); }
+.revista-cover.cat-internacionales { background: var(--gradient-header); }
+
+.revista-kicker {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  background-color: rgba(233, 235, 237, 0.18);
+  border: 1px solid rgba(233, 235, 237, 0.28);
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.revista-cover-title {
+  margin: 0.55rem 0 0.3rem;
+  font-size: var(--font-size-16);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+}
+
+.revista-cover-tag {
+  margin: 0;
+  font-size: var(--font-size-12);
+  color: var(--color-text-on-header-muted);
+  line-height: 1.35;
+}
+
+.revista-cover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(233, 235, 237, 0.24);
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+}
+
+/* Tableros de Vuelos y Cruceros */
+.transport-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .transport-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.transport-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.status-pill.info {
+  background-color: var(--color-alert-info-bg);
+  color: var(--color-alert-info);
+  border: 1px solid var(--color-alert-info-border);
+}
+
+.status-pill.warning {
+  background-color: var(--color-alert-warning-bg);
+  color: var(--color-alert-warning-text);
+  border: 1px solid var(--color-alert-warning-border);
+}
+
+.status-pill.critical {
+  background-color: var(--color-alert-critical-bg);
+  color: var(--color-alert-critical);
+  border: 1px solid var(--color-alert-critical-border);
+}
+
+/* Guía de Medios */
+.medios-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+@media (min-width: 640px) {
+  .medios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .medios-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.medio-card {
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.medio-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.medio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+  background-color: var(--color-cobalt-soft);
+  color: var(--color-brand);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+}
+
 .panel {
   background-color: var(--color-surface-elevated);
   border: 1px solid var(--color-border-subtle);

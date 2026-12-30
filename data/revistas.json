@@ -1,0 +1,165 @@
+{
+  "nota": "Catálogo de revistas argentinas e internacionales para Alfa y Omega Noticias. TODO: conectar feed de portadas de revistas si se dispone de API o workflow automatizado.",
+  "revistas": [
+    {
+      "id": "rev-noticias",
+      "name": "Revista Noticias",
+      "category": "actualidad",
+      "categoryLabel": "Actualidad",
+      "frequency": "Semanal",
+      "region": "Argentina",
+      "tagline": "Política, sociedad e investigación periodística",
+      "url": "https://noticias.perfil.com/tapas"
+    },
+    {
+      "id": "rev-viva",
+      "name": "Revista Viva",
+      "category": "actualidad",
+      "categoryLabel": "Actualidad",
+      "frequency": "Semanal",
+      "region": "Argentina",
+      "tagline": "Historias, entrevistas y tendencias dominicales",
+      "url": "https://www.clarin.com/revista-viva/"
+    },
+    {
+      "id": "rev-lnr",
+      "name": "La Nación Revista",
+      "category": "actualidad",
+      "categoryLabel": "Actualidad",
+      "frequency": "Semanal",
+      "region": "Argentina",
+      "tagline": "Crónicas, cultura y actualidad argentina",
+      "url": "https://www.lanacion.com.ar/la-nacion-revista/"
+    },
+    {
+      "id": "rev-forbes",
+      "name": "Forbes Argentina",
+      "category": "economia",
+      "categoryLabel": "Economía",
+      "frequency": "Mensual",
+      "region": "Argentina",
+      "tagline": "Negocios, finanzas, empresas e innovación",
+      "url": "https://www.forbesargentina.com/"
+    },
+    {
+      "id": "rev-apertura",
+      "name": "Revista Apertura",
+      "category": "economia",
+      "categoryLabel": "Economía",
+      "frequency": "Mensual",
+      "region": "Argentina",
+      "tagline": "Management, economía y tecnología empresarial",
+      "url": "https://www.cronista.com/apertura/"
+    },
+    {
+      "id": "rev-fortuna",
+      "name": "Revista Fortuna",
+      "category": "economia",
+      "categoryLabel": "Economía",
+      "frequency": "Mensual",
+      "region": "Argentina",
+      "tagline": "Mercados, pymes e inversiones",
+      "url": "https://fortuna.perfil.com/"
+    },
+    {
+      "id": "rev-gente",
+      "name": "Revista Gente",
+      "category": "cultura",
+      "categoryLabel": "Cultura y Espectáculos",
+      "frequency": "Semanal",
+      "region": "Argentina",
+      "tagline": "Personajes, actualidad y espectáculos",
+      "url": "https://www.revistagente.com/"
+    },
+    {
+      "id": "rev-caras",
+      "name": "Revista Caras",
+      "category": "cultura",
+      "categoryLabel": "Cultura y Espectáculos",
+      "frequency": "Semanal",
+      "region": "Argentina",
+      "tagline": "Espectáculos, estilo de vida y eventos",
+      "url": "https://caras.perfil.com/"
+    },
+    {
+      "id": "rev-hola",
+      "name": "¡HOLA! Argentina",
+      "category": "cultura",
+      "categoryLabel": "Cultura y Espectáculos",
+      "frequency": "Semanal",
+      "region": "Argentina",
+      "tagline": "Actualidad social, moda y entrevistas",
+      "url": "https://www.lanacion.com.ar/revista-hola/"
+    },
+    {
+      "id": "rev-enie",
+      "name": "Revista Ñ",
+      "category": "cultura",
+      "categoryLabel": "Cultura y Espectáculos",
+      "frequency": "Semanal",
+      "region": "Argentina",
+      "tagline": "Ideas, literatura, arte y pensamiento contemporáneo",
+      "url": "https://www.clarin.com/revista-enie/"
+    },
+    {
+      "id": "rev-lugares",
+      "name": "Revista Lugares",
+      "category": "ciencia",
+      "categoryLabel": "Turismo y Ciencia",
+      "frequency": "Mensual",
+      "region": "Argentina",
+      "tagline": "Rutas patagónicas, destinos y guías de viaje",
+      "url": "https://www.lanacion.com.ar/revista-lugares/"
+    },
+    {
+      "id": "rev-elgrafico",
+      "name": "El Gráfico",
+      "category": "ciencia",
+      "categoryLabel": "Deportes",
+      "frequency": "Digital / Especiales",
+      "region": "Argentina",
+      "tagline": "Fútbol argentino, estadísticas e historia deportiva",
+      "url": "https://www.elgrafico.com.ar/"
+    },
+    {
+      "id": "rev-natgeo",
+      "name": "National Geographic",
+      "category": "ciencia",
+      "categoryLabel": "Turismo y Ciencia",
+      "frequency": "Mensual",
+      "region": "Internacional",
+      "tagline": "Naturaleza, ciencia, Antártida y exploración",
+      "url": "https://www.nationalgeographicla.com/"
+    },
+    {
+      "id": "rev-muyinteresante",
+      "name": "Muy Interesante",
+      "category": "ciencia",
+      "categoryLabel": "Turismo y Ciencia",
+      "frequency": "Mensual",
+      "region": "Internacional",
+      "tagline": "Divulgación científica, historia y tecnología",
+      "url": "https://www.muyinteresante.com/"
+    },
+    {
+      "id": "rev-economist",
+      "name": "The Economist",
+      "category": "internacionales",
+      "categoryLabel": "Internacionales",
+      "frequency": "Semanal",
+      "region": "Reino Unido",
+      "tagline": "Geopolítica, economía global y análisis",
+      "url": "https://www.economist.com/weeklyedition"
+    },
+    {
+      "id": "rev-time",
+      "name": "TIME",
+      "category": "internacionales",
+      "categoryLabel": "Internacionales",
+      "frequency": "Quincenal",
+      "region": "Estados Unidos",
+      "tagline": "Cobertura global, ciencia y liderazgo",
+      "url": "https://time.com/magazine/"
+    }
+  ]
+}

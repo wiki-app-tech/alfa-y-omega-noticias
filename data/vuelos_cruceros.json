@@ -1,0 +1,166 @@
+{
+  "isMockTodo": true,
+  "nota": "TODO: conectar feed oficial en tiempo real de Aeropuertos Argentina (USH / RGA) y Dirección Provincial de Puertos TDF (Puerto de Ushuaia).",
+  "enlacesOficiales": [
+    {
+      "nombre": "Aeropuertos Argentina · Ushuaia (USH)",
+      "url": "https://www.aeropuertosargentina.com/es/vuelos?aeropuerto=USH"
+    },
+    {
+      "nombre": "Aeropuertos Argentina · Río Grande (RGA)",
+      "url": "https://www.aeropuertosargentina.com/es/vuelos?aeropuerto=RGA"
+    },
+    {
+      "nombre": "Dirección Provincial de Puertos (Cruceros Ushuaia)",
+      "url": "https://www.dpp.gob.ar/"
+    }
+  ],
+  "vuelos": [
+    {
+      "id": "ar1882",
+      "vuelo": "AR 1882",
+      "aerolinea": "Aerolíneas Argentinas",
+      "aeropuerto": "USH",
+      "ciudad": "ushuaia",
+      "tipo": "arribo",
+      "ruta": "Aeroparque (AEP) → Ushuaia (USH)",
+      "horario": "08:55",
+      "estado": "Aterrizó",
+      "severidad": "info"
+    },
+    {
+      "id": "ar1883",
+      "vuelo": "AR 1883",
+      "aerolinea": "Aerolíneas Argentinas",
+      "aeropuerto": "USH",
+      "ciudad": "ushuaia",
+      "tipo": "partida",
+      "ruta": "Ushuaia (USH) → Aeroparque (AEP)",
+      "horario": "09:45",
+      "estado": "Embarcando",
+      "severidad": "info"
+    },
+    {
+      "id": "fo5550",
+      "vuelo": "FO 5550",
+      "aerolinea": "Flybondi",
+      "aeropuerto": "USH",
+      "ciudad": "ushuaia",
+      "tipo": "arribo",
+      "ruta": "Ezeiza (EZE) → Ushuaia (USH)",
+      "horario": "12:10",
+      "estado": "En horario",
+      "severidad": "info"
+    },
+    {
+      "id": "wj3162",
+      "vuelo": "WJ 3162",
+      "aerolinea": "JetSMART",
+      "aeropuerto": "USH",
+      "ciudad": "ushuaia",
+      "tipo": "arribo",
+      "ruta": "Aeroparque (AEP) → Ushuaia (USH)",
+      "horario": "14:20",
+      "estado": "Demorado (viento)",
+      "severidad": "warning"
+    },
+    {
+      "id": "ar1896",
+      "vuelo": "AR 1896",
+      "aerolinea": "Aerolíneas Argentinas",
+      "aeropuerto": "USH",
+      "ciudad": "ushuaia",
+      "tipo": "partida",
+      "ruta": "Ushuaia (USH) → El Calafate (FTE)",
+      "horario": "15:30",
+      "estado": "En horario",
+      "severidad": "info"
+    },
+    {
+      "id": "ar1844",
+      "vuelo": "AR 1844",
+      "aerolinea": "Aerolíneas Argentinas",
+      "aeropuerto": "RGA",
+      "ciudad": "rio_grande",
+      "tipo": "arribo",
+      "ruta": "Aeroparque (AEP) → Río Grande (RGA)",
+      "horario": "11:30",
+      "estado": "En horario",
+      "severidad": "info"
+    },
+    {
+      "id": "ar1845",
+      "vuelo": "AR 1845",
+      "aerolinea": "Aerolíneas Argentinas",
+      "aeropuerto": "RGA",
+      "ciudad": "rio_grande",
+      "tipo": "partida",
+      "ruta": "Río Grande (RGA) → Aeroparque (AEP)",
+      "horario": "12:20",
+      "estado": "En horario",
+      "severidad": "info"
+    },
+    {
+      "id": "lade512",
+      "vuelo": "5U 512",
+      "aerolinea": "LADE",
+      "aeropuerto": "RGA",
+      "ciudad": "rio_grande",
+      "tipo": "arribo",
+      "ruta": "Río Gallegos (RGL) → Río Grande (RGA)",
+      "horario": "16:40",
+      "estado": "Programado",
+      "severidad": "info"
+    }
+  ],
+  "cruceros": [
+    {
+      "id": "cru-1",
+      "buque": "National Geographic Endurance",
+      "naviera": "Lindblad Expeditions",
+      "puerto": "Puerto de Ushuaia (Muelle Comercial)",
+      "itinerario": "Península Antártica → Ushuaia",
+      "arribo": "07:00 hs",
+      "zarpada": "18:00 hs",
+      "pasajeros": "126 pax",
+      "estado": "Amarrado",
+      "severidad": "info"
+    },
+    {
+      "id": "cru-2",
+      "buque": "Stella Australis",
+      "naviera": "Cruceros Australis",
+      "puerto": "Puerto de Ushuaia",
+      "itinerario": "Punta Arenas · Cabo de Hornos → Ushuaia",
+      "arribo": "08:30 hs",
+      "zarpada": "20:00 hs",
+      "pasajeros": "210 pax",
+      "estado": "Amarrado",
+      "severidad": "info"
+    },
+    {
+      "id": "cru-3",
+      "buque": "Viking Octantis",
+      "naviera": "Viking Expeditions",
+      "puerto": "Puerto de Ushuaia",
+      "itinerario": "Ushuaia → Península Antártica",
+      "arribo": "Mañana 06:30 hs",
+      "zarpada": "Mañana 18:00 hs",
+      "pasajeros": "378 pax",
+      "estado": "Previsto",
+      "severidad": "warning"
+    },
+    {
+      "id": "cru-4",
+      "buque": "Sapphire Princess",
+      "naviera": "Princess Cruises",
+      "puerto": "Puerto de Ushuaia (Sitio Externo)",
+      "itinerario": "Puerto Madryn → Ushuaia → Punta Arenas",
+      "arribo": "Próximo arribo 07:30 hs",
+      "zarpada": "16:30 hs",
+      "pasajeros": "2.670 pax",
+      "estado": "Programado",
+      "severidad": "info"
+    }
+  ]
+}

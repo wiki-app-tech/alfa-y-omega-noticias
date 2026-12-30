@@ -172,6 +172,21 @@
           <span class="sidebar-nav-text">Tapas de diarios</span>
         </button>
 
+        <button class="sidebar-nav-btn" type="button" data-nav="revistas">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+          <span class="sidebar-nav-text">Tapas de revistas</span>
+        </button>
+
+        <button class="sidebar-nav-btn" type="button" data-nav="vuelos-cruceros">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          <span class="sidebar-nav-text">Vuelos y cruceros</span>
+        </button>
+
+        <button class="sidebar-nav-btn" type="button" data-nav="medios">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>
+          <span class="sidebar-nav-text">Medios</span>
+        </button>
+
         <!-- Carpetas personales con submenú (mínimo 3 + permitir agregar nuevas) -->
         <div class="sidebar-submenu-group">
           <button id="btn-sidebar-folders-toggle" class="sidebar-nav-btn" type="button" aria-expanded="true" aria-controls="sidebar-folders-submenu">
@@ -279,6 +294,15 @@
 
       <!-- VISTA 4: TAPAS DE DIARIOS -->
       <section id="view-tapas" class="view-stack" hidden aria-label="Tapas de diarios"></section>
+
+      <!-- VISTA 5: TAPAS DE REVISTAS -->
+      <section id="view-revistas" class="view-stack" hidden aria-label="Tapas de revistas"></section>
+
+      <!-- VISTA 6: VUELOS Y CRUCEROS -->
+      <section id="view-vuelos-cruceros" class="view-stack" hidden aria-label="Vuelos y cruceros de Tierra del Fuego"></section>
+
+      <!-- VISTA 7: MEDIOS -->
+      <section id="view-medios" class="view-stack" hidden aria-label="Guía de medios de Tierra del Fuego"></section>
 
       <!-- VISTA GUARDADAS / LEER MÁS TARDE -->
       <section id="view-saved" hidden></section>

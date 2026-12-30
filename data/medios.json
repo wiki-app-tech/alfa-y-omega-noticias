@@ -1,0 +1,203 @@
+{
+  "nota": "Guía de medios de Tierra del Fuego (radios, televisión, portales digitales y diarios) y medios nacionales de referencia.",
+  "medios": [
+    {
+      "id": "m-airelibre",
+      "nombre": "FM Aire Libre 96.3",
+      "formato": "radio",
+      "formatoLabel": "Radio FM",
+      "dial": "96.3 MHz",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Información local en vivo, móviles en la calle y agenda fueguina.",
+      "url": "https://www.airelibre.com.ar/"
+    },
+    {
+      "id": "m-fmfuego",
+      "nombre": "FM Fuego 90.1",
+      "formato": "radio",
+      "formatoLabel": "Radio FM",
+      "dial": "90.1 MHz",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Noticias de Río Grande, servicios comunitarios y programas periodísticos.",
+      "url": "https://www.fmfuego.com.ar/"
+    },
+    {
+      "id": "m-fmmasters",
+      "nombre": "FM Master's 107.3",
+      "formato": "radio",
+      "formatoLabel": "Radio FM",
+      "dial": "107.3 MHz",
+      "ciudad": "ushuaia",
+      "ciudadLabel": "Ushuaia",
+      "descripcion": "Radio líder de la capital provincial con cobertura local y provincial.",
+      "url": "https://www.fmmasters.com.ar/"
+    },
+    {
+      "id": "m-lra10",
+      "nombre": "Radio Nacional Ushuaia (LRA 10)",
+      "formato": "radio",
+      "formatoLabel": "Radio AM/FM",
+      "dial": "AM 780 / FM 92.1",
+      "ciudad": "ushuaia",
+      "ciudadLabel": "Ushuaia",
+      "descripcion": "Emisora pública con cobertura en Ushuaia, Islas Malvinas y Antártida.",
+      "url": "https://www.radionacional.com.ar/category/lra-10-ushuaia/"
+    },
+    {
+      "id": "m-lra24",
+      "nombre": "Radio Nacional Río Grande (LRA 24)",
+      "formato": "radio",
+      "formatoLabel": "Radio AM/FM",
+      "dial": "AM 640 / FM 88.1",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Servicio informativo público del norte de Tierra del Fuego.",
+      "url": "https://www.radionacional.com.ar/category/lra-24-rio-grande/"
+    },
+    {
+      "id": "m-fmdelpueblo",
+      "nombre": "FM del Pueblo 94.5",
+      "formato": "radio",
+      "formatoLabel": "Radio FM",
+      "dial": "94.5 MHz",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Actualidad provincial, gremiales y participación vecinal.",
+      "url": "https://www.delpueblofm.com.ar/"
+    },
+    {
+      "id": "m-tolhuin",
+      "nombre": "FM Tolhuin / Radio Centro",
+      "formato": "radio",
+      "formatoLabel": "Radio FM",
+      "dial": "Corazón de la Isla",
+      "ciudad": "tolhuin",
+      "ciudadLabel": "Tolhuin",
+      "descripcion": "Información comunitaria, rutas y novedades de Tolhuin y Lago Fagnano.",
+      "url": "https://www.tolhuin.gob.ar/"
+    },
+    {
+      "id": "m-tvpf",
+      "nombre": "TV Pública Fueguina",
+      "formato": "tv",
+      "formatoLabel": "TV / Streaming",
+      "dial": "Canal 11 USH · Canal 13 RGA",
+      "ciudad": "all",
+      "ciudadLabel": "Toda TDF",
+      "descripcion": "Noticiero provincial, transmisiones oficiales y programación fueguina.",
+      "url": "https://www.tvpublicafueguina.com.ar/"
+    },
+    {
+      "id": "m-infofueguina",
+      "nombre": "InfoFueguina",
+      "formato": "portal",
+      "formatoLabel": "Portal Digital",
+      "dial": "Online 24 hs",
+      "ciudad": "all",
+      "ciudadLabel": "Toda TDF",
+      "descripcion": "Noticias de último momento en Ushuaia, Río Grande y Tolhuin.",
+      "url": "https://www.infofueguina.com/"
+    },
+    {
+      "id": "m-resumenpolicial",
+      "nombre": "Resumen Policial",
+      "formato": "portal",
+      "formatoLabel": "Portal Digital",
+      "dial": "Online 24 hs",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Cobertura policial, judicial y emergencias en Tierra del Fuego.",
+      "url": "https://www.resumenpolicial.com.ar/"
+    },
+    {
+      "id": "m-cronicasfueguinas",
+      "nombre": "Crónicas Fueguinas",
+      "formato": "portal",
+      "formatoLabel": "Portal Digital",
+      "dial": "Online 24 hs",
+      "ciudad": "ushuaia",
+      "ciudadLabel": "Ushuaia",
+      "descripcion": "Información política, turística y social de la capital fueguina.",
+      "url": "https://www.cronicasfueguinas.com/"
+    },
+    {
+      "id": "m-actualidadtdf",
+      "nombre": "Actualidad TDF",
+      "formato": "portal",
+      "formatoLabel": "Portal Digital",
+      "dial": "Online 24 hs",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Actualidad provincial, economía industrial y servicios.",
+      "url": "https://actualidadtdf.com.ar/"
+    },
+    {
+      "id": "m-minutofueguino",
+      "nombre": "Minuto Fueguino",
+      "formato": "portal",
+      "formatoLabel": "Portal Digital",
+      "dial": "Online 24 hs",
+      "ciudad": "all",
+      "ciudadLabel": "Toda TDF",
+      "descripcion": "Cobertura provincial en vivo, comunidad y clima.",
+      "url": "https://www.minutofueguino.com.ar/"
+    },
+    {
+      "id": "m-findelmundo",
+      "nombre": "El Diario del Fin del Mundo",
+      "formato": "diario",
+      "formatoLabel": "Prensa Escrita",
+      "dial": "Edición impresa y web",
+      "ciudad": "ushuaia",
+      "ciudadLabel": "Ushuaia",
+      "descripcion": "Diario de referencia de Ushuaia y la provincia de Tierra del Fuego.",
+      "url": "https://www.eldiariodelfindelmundo.com/"
+    },
+    {
+      "id": "m-surenio",
+      "nombre": "El Sureño",
+      "formato": "diario",
+      "formatoLabel": "Prensa Escrita",
+      "dial": "Edición impresa y web",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Diario histórico de Río Grande con cobertura deportiva y provincial.",
+      "url": "https://www.surenio.com.ar/"
+    },
+    {
+      "id": "m-tiempofueguino",
+      "nombre": "Tiempo Fueguino",
+      "formato": "diario",
+      "formatoLabel": "Prensa Escrita",
+      "dial": "Edición impresa y web",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Información gráfica y digital de Tierra del Fuego.",
+      "url": "https://www.tiempofueguino.com/"
+    },
+    {
+      "id": "m-prensa",
+      "nombre": "Diario Prensa",
+      "formato": "diario",
+      "formatoLabel": "Prensa Escrita",
+      "dial": "Edición impresa y web",
+      "ciudad": "ushuaia",
+      "ciudadLabel": "Ushuaia",
+      "descripcion": "Noticias de Ushuaia, legislación provincial y edición papel.",
+      "url": "https://www.diarioprensa.com.ar/"
+    },
+    {
+      "id": "m-provincia23",
+      "nombre": "Provincia 23",
+      "formato": "diario",
+      "formatoLabel": "Prensa Escrita",
+      "dial": "Edición impresa y web",
+      "ciudad": "rio_grande",
+      "ciudadLabel": "Río Grande",
+      "descripcion": "Análisis político, industria y edición impresa fueguina.",
+      "url": "https://www.provincia23.com.ar/"
+    }
+  ]
+}

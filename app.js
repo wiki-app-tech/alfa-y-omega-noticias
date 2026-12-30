@@ -106,6 +106,13 @@
     directoryQuery: '',
     tapasCategory: 'all', // all | provinciales | nacionales | internacionales
     tapasDayOffset: 0, // 0 = hoy, 1 = ayer, 2 = anteayer
+    revistasCategory: 'all',
+    revistasQuery: '',
+    transportTab: 'all', // all | vuelos | cruceros
+    flightAirport: 'all', // all | USH | RGA
+    flightType: 'all', // all | arribo | partida
+    mediosFormat: 'all', // all | radio | tv | portal | diario
+    mediosQuery: '',
     nowMs: Date.now(),
 
     // Datos cargados
@@ -117,6 +124,9 @@
     social: { cuentas: [], publicaciones: [] },
     directory: [],
     tapas: [],
+    revistas: [],
+    vuelosCruceros: { vuelos: [], cruceros: [], enlacesOficiales: [], isMockTodo: true },
+    medios: [],
     officialSync: {
       vialidad_nacional: { name: 'Vialidad Nacional (RN 3)', status: 'syncing', lastSuccessAt: null, detail: 'Consultando...' },
       vialidad_provincial: { name: 'Vialidad Provincial TDF', status: 'syncing', lastSuccessAt: null, detail: 'Consultando...' },
@@ -592,6 +602,16 @@
       }),
       fetchJsonWithTimeout('./data/fuentes.json').then((d) => { state.directory = d.fuentes || []; }),
       fetchJsonWithTimeout('./data/tapas.json').then((d) => { state.tapas = d.diarios || []; }),
+      fetchJsonWithTimeout('./data/revistas.json').then((d) => { state.revistas = d.revistas || []; }),
+      fetchJsonWithTimeout('./data/vuelos_cruceros.json').then((d) => {
+        state.vuelosCruceros = {
+          vuelos: d.vuelos || [],
+          cruceros: d.cruceros || [],
+          enlacesOficiales: d.enlacesOficiales || [],
+          isMockTodo: Boolean(d.isMockTodo),
+        };
+      }),
+      fetchJsonWithTimeout('./data/medios.json').then((d) => { state.medios = d.medios || []; }),
       loadRoads(),
       loadPharmacies(),
       loadWeatherLive(),
@@ -629,6 +649,9 @@
     feed: '#feed',
     'weather-alerts': '#clima-y-alertas',
     tapas: '#tapas-de-diarios',
+    revistas: '#tapas-de-revistas',
+    'vuelos-cruceros': '#vuelos-y-cruceros',
+    medios: '#medios',
     saved: '#guardadas',
     directory: '#fuentes',
   };
@@ -650,7 +673,7 @@
   }
 
   function setView(nextView, { scrollTop = true, updateHash = true } = {}) {
-    const allowed = ['dashboard', 'feed', 'weather-alerts', 'tapas', 'saved', 'directory'];
+    const allowed = ['dashboard', 'feed', 'weather-alerts', 'tapas', 'revistas', 'vuelos-cruceros', 'medios', 'saved', 'directory'];
     state.view = allowed.includes(nextView) ? nextView : 'dashboard';
     closeSidebar();
     if (updateHash && VIEW_HASH_MAP[state.view]) {
@@ -669,6 +692,9 @@
     if (h === '#feed' || h === '#noticias') return 'feed';
     if (h === '#clima-y-alertas' || h === '#clima' || h === '#alertas') return 'weather-alerts';
     if (h === '#tapas-de-diarios' || h === '#tapas') return 'tapas';
+    if (h === '#tapas-de-revistas' || h === '#revistas') return 'revistas';
+    if (h === '#vuelos-y-cruceros' || h === '#vuelos' || h === '#cruceros') return 'vuelos-cruceros';
+    if (h === '#medios') return 'medios';
     if (h === '#guardadas') return 'saved';
     if (h === '#fuentes') return 'directory';
     return 'dashboard';
@@ -759,6 +785,9 @@
     document.getElementById('view-feed').hidden = state.view !== 'feed';
     document.getElementById('view-weather-alerts').hidden = state.view !== 'weather-alerts';
     document.getElementById('view-tapas').hidden = state.view !== 'tapas';
+    document.getElementById('view-revistas').hidden = state.view !== 'revistas';
+    document.getElementById('view-vuelos-cruceros').hidden = state.view !== 'vuelos-cruceros';
+    document.getElementById('view-medios').hidden = state.view !== 'medios';
     document.getElementById('view-saved').hidden = state.view !== 'saved';
     document.getElementById('view-directory').hidden = state.view !== 'directory';
 
@@ -787,6 +816,12 @@
       renderAutomationCenter();
     } else if (state.view === 'tapas') {
       renderTapasView();
+    } else if (state.view === 'revistas') {
+      renderRevistasView();
+    } else if (state.view === 'vuelos-cruceros') {
+      renderVuelosCrucerosView();
+    } else if (state.view === 'medios') {
+      renderMediosView();
     } else if (state.view === 'saved') {
       renderSavedView();
     } else if (state.view === 'directory') {
@@ -1985,6 +2020,278 @@
     });
   }
 
+  function renderRevistasView() {
+    const sec = document.getElementById('view-revistas');
+    if (!sec) return;
+    const cats = [
+      { id: 'all', label: 'Todas' },
+      { id: 'actualidad', label: 'Actualidad' },
+      { id: 'economia', label: 'Economía' },
+      { id: 'cultura', label: 'Cultura y Espectáculos' },
+      { id: 'ciencia', label: 'Turismo, Deportes y Ciencia' },
+      { id: 'internacionales', label: 'Internacionales' },
+    ];
+    const q = state.revistasQuery.trim().toLowerCase();
+    const list = state.revistas.filter((r) => {
+      if (state.revistasCategory !== 'all' && r.category !== state.revistasCategory) return false;
+      if (q && !`${r.name} ${r.tagline} ${r.categoryLabel} ${r.region}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    sec.innerHTML = `
+      <div class="panel">
+        <div class="panel-header" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
+            <div>
+              <h2 class="section-title">Tapas de revistas</h2>
+              <p class="section-subtitle">Ediciones semanales y mensuales de Argentina y el mundo (${list.length} publicaciones)</p>
+            </div>
+            <input id="revistas-search" class="input-field" style="min-width:0;flex:0 1 230px;" type="search" value="${esc(state.revistasQuery)}" placeholder="Buscar revista..." />
+          </div>
+          <div class="chips-scroll">
+            ${cats
+              .map(
+                (c) => `<button class="chip ${state.revistasCategory === c.id ? 'active' : ''}" type="button" data-rev-cat="${c.id}">${esc(c.label)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+        <div class="panel-body">
+          ${
+            !list.length
+              ? `<p style="margin:0;color:var(--color-text-secondary);font-size:var(--font-size-14);">No se encontraron revistas con ese filtro.</p>`
+              : `<div class="tapas-grid">
+                  ${list
+                    .map(
+                      (r) => `
+                    <article class="tapa-card">
+                      <a class="tapa-media" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir edición de ${esc(r.name)}">
+                        <div class="revista-cover cat-${esc(r.category)}">
+                          <span class="revista-kicker">${esc(r.categoryLabel)}</span>
+                          <div>
+                            <h3 class="revista-cover-title">${esc(r.name)}</h3>
+                            <p class="revista-cover-tag">${esc(r.tagline)}</p>
+                          </div>
+                          <div class="revista-cover-foot">
+                            <span>${esc(r.frequency)}</span>
+                            <span>Ver tapa →</span>
+                          </div>
+                        </div>
+                      </a>
+                      <div class="tapa-meta">
+                        <div class="tapa-name" title="${esc(r.name)}">${esc(r.name)}</div>
+                        <div class="tapa-foot">
+                          <span>${esc(r.region)}</span>
+                          <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="tone-brand" style="display:inline-flex;align-items:center;gap:0.2rem;font-weight:600;">Abrir ${ICONS.ext}</a>
+                        </div>
+                      </div>
+                    </article>`
+                    )
+                    .join('')}
+                </div>`
+          }
+        </div>
+      </div>`;
+
+    document.getElementById('revistas-search')?.addEventListener('input', (e) => {
+      const pos = e.target.selectionStart;
+      state.revistasQuery = e.target.value;
+      renderRevistasView();
+      const el = document.getElementById('revistas-search');
+      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+    });
+  }
+
+  function renderVuelosCrucerosView() {
+    const sec = document.getElementById('view-vuelos-cruceros');
+    if (!sec) return;
+    const { vuelos, cruceros, enlacesOficiales, isMockTodo } = state.vuelosCruceros;
+
+    const filteredFlights = vuelos.filter((f) => {
+      if (state.city === 'ushuaia' && state.flightAirport === 'all' && f.aeropuerto !== 'USH') return false;
+      if (state.city === 'rio_grande' && state.flightAirport === 'all' && f.aeropuerto !== 'RGA') return false;
+      if (state.flightAirport !== 'all' && f.aeropuerto !== state.flightAirport) return false;
+      if (state.flightType !== 'all' && f.tipo !== state.flightType) return false;
+      return true;
+    });
+
+    const showFlights = state.transportTab === 'all' || state.transportTab === 'vuelos';
+    const showCruises = state.transportTab === 'all' || state.transportTab === 'cruceros';
+
+    sec.innerHTML = `
+      <div class="panel">
+        <div class="panel-header" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
+            <div>
+              <h2 class="section-title">Vuelos y cruceros · Tierra del Fuego</h2>
+              <p class="section-subtitle">Aeropuertos de Ushuaia (USH) y Río Grande (RGA) · Puerto de Ushuaia (DPP)</p>
+            </div>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              <button class="tool-btn ${state.transportTab === 'all' ? 'active' : ''}" type="button" data-tr-tab="all">Todo</button>
+              <button class="tool-btn ${state.transportTab === 'vuelos' ? 'active' : ''}" type="button" data-tr-tab="vuelos">Vuelos (${vuelos.length})</button>
+              <button class="tool-btn ${state.transportTab === 'cruceros' ? 'active' : ''}" type="button" data-tr-tab="cruceros">Cruceros (${cruceros.length})</button>
+            </div>
+          </div>
+          ${
+            enlacesOficiales.length
+              ? `<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  ${enlacesOficiales
+                    .map(
+                      (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="tool-btn">${ICONS.ext}<span>${esc(l.nombre)}</span></a>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+        </div>
+        <div class="panel-body">
+          ${
+            showFlights
+              ? `<div style="margin-bottom:${showCruises ? '1.35rem' : '0'};">
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+                    <h3 class="city-group-title" style="margin:0;">Vuelos TDF (USH / RGA)</h3>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                      <button class="chip ${state.flightAirport === 'all' ? 'active' : ''}" type="button" data-fl-air="all">Todos</button>
+                      <button class="chip ${state.flightAirport === 'USH' ? 'active' : ''}" type="button" data-fl-air="USH">Ushuaia (USH)</button>
+                      <button class="chip ${state.flightAirport === 'RGA' ? 'active' : ''}" type="button" data-fl-air="RGA">Río Grande (RGA)</button>
+                      <button class="chip ${state.flightType === 'all' ? 'active' : ''}" type="button" data-fl-type="all">Arribos y Partidas</button>
+                      <button class="chip ${state.flightType === 'arribo' ? 'active' : ''}" type="button" data-fl-type="arribo">Arribos</button>
+                      <button class="chip ${state.flightType === 'partida' ? 'active' : ''}" type="button" data-fl-type="partida">Partidas</button>
+                    </div>
+                  </div>
+                  <div class="transport-grid">
+                    ${filteredFlights
+                      .map(
+                        (f) => `
+                      <div class="transport-card">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                          <div style="font-size:var(--font-size-14);font-weight:700;" class="tabular-nums">${esc(f.vuelo)} · ${esc(f.aerolinea)}</div>
+                          <span class="status-pill ${esc(f.severidad || 'info')}">${esc(f.estado)}</span>
+                        </div>
+                        <div style="font-size:var(--font-size-14);font-weight:600;color:var(--color-brand);">${esc(f.ruta)}</div>
+                        <div class="meta-row tabular-nums" style="padding-top:0.4rem;border-top:1px solid var(--color-border-subtle);">
+                          <span>${f.tipo === 'arribo' ? 'Arribo' : 'Partida'} · ${esc(f.aeropuerto)}</span>
+                          <span>Horario: <strong>${esc(f.horario)} hs</strong></span>
+                        </div>
+                      </div>`
+                      )
+                      .join('')}
+                  </div>
+                </div>`
+              : ''
+          }
+          ${
+            showCruises
+              ? `<div>
+                  <div class="city-group-header">
+                    <h3 class="city-group-title">Cruceros · Puerto de Ushuaia</h3>
+                    <span class="tabular-nums" style="font-size:var(--font-size-12);color:var(--color-text-secondary);">${cruceros.length} buques en agenda</span>
+                  </div>
+                  <div class="transport-grid">
+                    ${cruceros
+                      .map(
+                        (c) => `
+                      <div class="transport-card">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                          <div style="font-size:var(--font-size-14);font-weight:700;">${esc(c.buque)}</div>
+                          <span class="status-pill ${esc(c.severidad || 'info')}">${esc(c.estado)}</span>
+                        </div>
+                        <div style="font-size:var(--font-size-12);color:var(--color-text-secondary);">${esc(c.naviera)} · ${esc(c.pasajeros)}</div>
+                        <div style="font-size:var(--font-size-14);font-weight:600;color:var(--color-brand);">${esc(c.itinerario)}</div>
+                        <div class="meta-row tabular-nums" style="padding-top:0.4rem;border-top:1px solid var(--color-border-subtle);">
+                          <span>Arribo: ${esc(c.arribo)}</span>
+                          <span>Zarpada: ${esc(c.zarpada)}</span>
+                        </div>
+                      </div>`
+                      )
+                      .join('')}
+                  </div>
+                </div>`
+              : ''
+          }
+          ${
+            isMockTodo
+              ? `<p style="margin:0.85rem 0 0;font-size:var(--font-size-12);color:var(--color-text-secondary);">TODO: conectar API en vivo de Aeropuertos Argentina (USH/RGA) y DPP Ushuaia para actualizar horarios automáticamente. Los botones superiores abren los tableros oficiales en tiempo real.</p>`
+              : ''
+          }
+        </div>
+      </div>`;
+  }
+
+  function renderMediosView() {
+    const sec = document.getElementById('view-medios');
+    if (!sec) return;
+    const formats = [
+      { id: 'all', label: 'Todos' },
+      { id: 'radio', label: 'Radios FM/AM' },
+      { id: 'tv', label: 'TV y Streaming' },
+      { id: 'portal', label: 'Portales Digitales' },
+      { id: 'diario', label: 'Prensa Escrita' },
+    ];
+    const q = state.mediosQuery.trim().toLowerCase();
+    const list = state.medios.filter((m) => {
+      if (state.city !== 'all' && m.ciudad !== 'all' && m.ciudad !== state.city) return false;
+      if (state.mediosFormat !== 'all' && m.formato !== state.mediosFormat) return false;
+      if (q && !`${m.nombre} ${m.dial} ${m.ciudadLabel} ${m.descripcion}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    sec.innerHTML = `
+      <div class="panel">
+        <div class="panel-header" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
+            <div>
+              <h2 class="section-title">Medios de Tierra del Fuego · ${esc(CITY_LABELS[state.city])}</h2>
+              <p class="section-subtitle">Radios, TV pública, portales digitales y prensa escrita (${list.length} medios)</p>
+            </div>
+            <input id="medios-search" class="input-field" style="min-width:0;flex:0 1 230px;" type="search" value="${esc(state.mediosQuery)}" placeholder="Buscar radio, canal o portal..." />
+          </div>
+          <div class="chips-scroll">
+            ${formats
+              .map(
+                (f) => `<button class="chip ${state.mediosFormat === f.id ? 'active' : ''}" type="button" data-med-fmt="${f.id}">${esc(f.label)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+        <div class="panel-body">
+          ${
+            !list.length
+              ? `<p style="margin:0;color:var(--color-text-secondary);font-size:var(--font-size-14);">No hay medios para el filtro seleccionado. Probá cambiar la ciudad en la franja superior o limpiar la búsqueda.</p>`
+              : `<div class="medios-grid">
+                  ${list
+                    .map(
+                      (m) => `
+                    <article class="medio-card">
+                      <div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.45rem;margin-bottom:0.4rem;">
+                          <span class="medio-badge">${esc(m.formatoLabel)}</span>
+                          <span style="font-size:var(--font-size-12);color:var(--color-text-secondary);font-weight:600;">${esc(m.ciudadLabel)}</span>
+                        </div>
+                        <h3 style="margin:0;font-size:var(--font-size-16);font-weight:700;">${esc(m.nombre)}</h3>
+                        <div style="font-size:var(--font-size-12);font-weight:600;color:var(--color-accent);margin-top:0.15rem;">${esc(m.dial)}</div>
+                        <p style="margin:0.4rem 0 0;font-size:var(--font-size-12);color:var(--color-text-secondary);">${esc(m.descripcion)}</p>
+                      </div>
+                      <div style="padding-top:0.5rem;border-top:1px solid var(--color-border-subtle);display:flex;justify-content:flex-end;">
+                        <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="tool-btn primary">Ir al medio ${ICONS.ext}</a>
+                      </div>
+                    </article>`
+                    )
+                    .join('')}
+                </div>`
+          }
+        </div>
+      </div>`;
+
+    document.getElementById('medios-search')?.addEventListener('input', (e) => {
+      const pos = e.target.selectionStart;
+      state.mediosQuery = e.target.value;
+      renderMediosView();
+      const el = document.getElementById('medios-search');
+      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+    });
+  }
+
   function renderSavedView() {
     const sec = document.getElementById('view-saved');
     const savedList = state.rawArticles
@@ -2399,6 +2706,36 @@
           const dateInfo = getArgentinaDateParts(state.tapasDayOffset);
           openTapaModal(item, imgEl ? imgEl.currentSrc || imgEl.src : null, dateInfo.formatted);
         }
+        return;
+      }
+      const revCat = e.target.closest('[data-rev-cat]');
+      if (revCat) {
+        state.revistasCategory = revCat.dataset.revCat;
+        renderRevistasView();
+        return;
+      }
+      const trTab = e.target.closest('[data-tr-tab]');
+      if (trTab) {
+        state.transportTab = trTab.dataset.trTab;
+        renderVuelosCrucerosView();
+        return;
+      }
+      const flAir = e.target.closest('[data-fl-air]');
+      if (flAir) {
+        state.flightAirport = flAir.dataset.flAir;
+        renderVuelosCrucerosView();
+        return;
+      }
+      const flType = e.target.closest('[data-fl-type]');
+      if (flType) {
+        state.flightType = flType.dataset.flType;
+        renderVuelosCrucerosView();
+        return;
+      }
+      const medFmt = e.target.closest('[data-med-fmt]');
+      if (medFmt) {
+        state.mediosFormat = medFmt.dataset.medFmt;
+        renderMediosView();
         return;
       }
       const latestCat = e.target.closest('[data-latest-cat]');
