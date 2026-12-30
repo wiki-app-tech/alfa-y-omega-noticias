@@ -85,7 +85,8 @@
      Estado global
      ======================================================================== */
   const state = {
-    view: 'home', // home | saved | directory
+    view: 'dashboard', // dashboard | feed | weather-alerts | saved | directory
+    sidebarOpen: false,
     city: 'all',
     locationSource: 'default', // auto | manual | default
     category: 'all',
@@ -517,6 +518,20 @@
     renderAll();
   }
 
+  function wmoCodeToText(code) {
+    if (code === 0) return 'Despejado';
+    if (code <= 2) return 'Algo nublado';
+    if (code === 3) return 'Nublado';
+    if (code === 45 || code === 48) return 'Niebla';
+    if (code >= 51 && code <= 57) return 'Llovizna';
+    if (code >= 61 && code <= 67) return 'Lluvia';
+    if (code >= 71 && code <= 77) return 'Nieve';
+    if (code >= 80 && code <= 82) return 'Chaparrones';
+    if (code >= 85 && code <= 86) return 'Nevadas aisladas';
+    if (code >= 95) return 'Tormenta';
+    return 'Variable';
+  }
+
   async function loadWeatherLive() {
     const coords = [
       { id: 'ushuaia', name: 'Ushuaia', lat: -54.8019, lon: -68.3029 },
@@ -526,12 +541,18 @@
     try {
       const results = await Promise.all(
         coords.map(async (c) => {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FUshuaia&forecast_days=1`;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FArgentina%2FUshuaia&forecast_days=1`;
           const json = await fetchJsonWithTimeout(url, 7000);
           return {
             id: c.id,
             name: c.name,
             temp: Math.round(json.current?.temperature_2m ?? 7),
+            feelsLike: Math.round(json.current?.apparent_temperature ?? json.current?.temperature_2m ?? 6),
+            humidity: Math.round(json.current?.relative_humidity_2m ?? 65),
+            wind: Math.round(json.current?.wind_speed_10m ?? 22),
+            gusts: Math.round(json.current?.wind_gusts_10m ?? 38),
+            condition: wmoCodeToText(json.current?.weather_code ?? 2),
+            rainProb: Math.round(json.daily?.precipitation_probability_max?.[0] ?? 20),
             max: Math.round(json.daily?.temperature_2m_max?.[0] ?? 10),
             min: Math.round(json.daily?.temperature_2m_min?.[0] ?? 2),
           };
@@ -545,7 +566,7 @@
         name: 'Clima TDF (Open-Meteo)',
         status: 'ok',
         lastSuccessAt: nowIso,
-        detail: 'Temperaturas en vivo (3 ciudades)',
+        detail: 'Temperaturas y vientos en vivo (3 ciudades)',
       };
     } catch {
       state.weather.status = 'error';
@@ -595,7 +616,86 @@
   }
 
   /* ========================================================================
-     Renderizado de todos los bloques (Fases 1–4)
+     Navegación del menú lateral (Desktop fijo · Móvil/Tablet drawer)
+     ======================================================================== */
+  const VIEW_HASH_MAP = {
+    dashboard: '#dashboard',
+    feed: '#feed',
+    'weather-alerts': '#clima-y-alertas',
+    saved: '#guardadas',
+    directory: '#fuentes',
+  };
+
+  function openSidebar() {
+    state.sidebarOpen = true;
+    document.getElementById('app-sidebar')?.classList.add('open');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (backdrop) backdrop.hidden = false;
+    document.getElementById('btn-sidebar-toggle')?.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeSidebar() {
+    state.sidebarOpen = false;
+    document.getElementById('app-sidebar')?.classList.remove('open');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (backdrop) backdrop.hidden = true;
+    document.getElementById('btn-sidebar-toggle')?.setAttribute('aria-expanded', 'false');
+  }
+
+  function setView(nextView, { scrollTop = true, updateHash = true } = {}) {
+    const allowed = ['dashboard', 'feed', 'weather-alerts', 'saved', 'directory'];
+    state.view = allowed.includes(nextView) ? nextView : 'dashboard';
+    closeSidebar();
+    if (updateHash && VIEW_HASH_MAP[state.view]) {
+      try {
+        history.replaceState(null, '', VIEW_HASH_MAP[state.view]);
+      } catch {
+        // ignore history error
+      }
+    }
+    renderAll();
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resolveViewFromHash() {
+    const h = (window.location.hash || '').toLowerCase();
+    if (h === '#feed' || h === '#noticias') return 'feed';
+    if (h === '#clima-y-alertas' || h === '#clima' || h === '#alertas') return 'weather-alerts';
+    if (h === '#guardadas') return 'saved';
+    if (h === '#fuentes') return 'directory';
+    return 'dashboard';
+  }
+
+  function renderSidebarMeta() {
+    document.querySelectorAll('#app-sidebar [data-nav]').forEach((btn) => {
+      const isCurrent = btn.dataset.nav === state.view;
+      btn.classList.toggle('active', isCurrent);
+      btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
+    });
+
+    const savedSidebar = document.getElementById('sidebar-saved-counter');
+    if (savedSidebar) savedSidebar.textContent = String(state.savedIds.size);
+
+    const alertsBadge = document.getElementById('sidebar-alerts-badge');
+    if (alertsBadge) {
+      const totalAlerts = cachedAlerts.critical.length + cachedAlerts.warning.length;
+      if (totalAlerts > 0) {
+        alertsBadge.hidden = false;
+        alertsBadge.textContent = String(totalAlerts);
+        alertsBadge.className = `count-badge tabular-nums ${cachedAlerts.critical.length > 0 ? 'alert-crit' : 'alert-warn'}`;
+      } else {
+        alertsBadge.hidden = true;
+      }
+    }
+
+    const cityLbl = document.getElementById('sidebar-city-status');
+    if (cityLbl) cityLbl.textContent = `Zona: ${CITY_LABELS[state.city]}`;
+    const syncLbl = document.getElementById('sidebar-sync-status');
+    if (syncLbl) syncLbl.textContent = `Últ. sync: ${formatHour(state.nowMs)}`;
+  }
+
+  /* ========================================================================
+     Renderizado de todos los bloques (Fases 1–4 + Menú Lateral)
      ======================================================================== */
   let cachedProcessed = { active: [], archivedOld: [] };
   let cachedAlerts = { critical: [], warning: [], info: [], pendingCandidates: [], archived: [] };
@@ -608,25 +708,36 @@
     document.getElementById('saved-counter').textContent = String(state.savedIds.size);
     document.getElementById('btn-nav-saved').classList.toggle('active', state.view === 'saved');
     document.getElementById('btn-nav-directory').classList.toggle('active', state.view === 'directory');
-    document.getElementById('chips-nav').hidden = state.view !== 'home';
+    document.getElementById('chips-nav').hidden = state.view !== 'dashboard' && state.view !== 'feed';
 
-    document.getElementById('view-home').hidden = state.view !== 'home';
+    document.getElementById('view-dashboard').hidden = state.view !== 'dashboard';
+    document.getElementById('view-feed').hidden = state.view !== 'feed';
+    document.getElementById('view-weather-alerts').hidden = state.view !== 'weather-alerts';
     document.getElementById('view-saved').hidden = state.view !== 'saved';
     document.getElementById('view-directory').hidden = state.view !== 'directory';
 
+    renderSidebarMeta();
     renderStatusStrip();
     renderChipsBar();
+    renderCriticalBanner();
 
-    if (state.view === 'home') {
-      renderCriticalBanner();
+    if (state.view === 'dashboard') {
       renderDailySummary();
-      renderAutomationCenter();
-      renderRoadModule();
-      renderInfoAlertsAndArchive();
+      renderDashboardQuickCards();
+      renderDashboardFeatured();
+      renderDashboardLocalPreview();
+      renderNewsletter();
+    } else if (state.view === 'feed') {
+      renderArchiveNotice();
       renderThreeTierFeed();
       renderLatestPaginated();
       renderSocialTabs();
-      renderNewsletter();
+    } else if (state.view === 'weather-alerts') {
+      renderWeatherLiveSection();
+      renderAlertsFullSection();
+      renderRoadModule();
+      renderPharmacyDetailSection();
+      renderAutomationCenter();
     } else if (state.view === 'saved') {
       renderSavedView();
     } else if (state.view === 'directory') {
@@ -1054,33 +1165,266 @@
     });
   }
 
-  function renderInfoAlertsAndArchive() {
-    const infoSec = document.getElementById('info-alerts-section');
-    if (cachedAlerts.info.length) {
-      infoSec.hidden = false;
-      infoSec.innerHTML = cachedAlerts.info
-        .map(
-          (a) => `
-          <article class="alert-info" style="border-radius:var(--radius-lg);padding:0.85rem 1rem;margin-bottom:0.5rem;">
-            <div style="display:flex;align-items:flex-start;gap:0.6rem;">
-              <span class="tone-info" style="margin-top:2px;">${ICONS.info}</span>
-              <div>
-                <h3 style="margin:0;font-size:var(--font-size-14);font-weight:600;">${esc(a.title)}</h3>
-                <p style="margin:0.25rem 0 0;font-size:var(--font-size-14);color:var(--color-text-secondary);">${esc(a.description)}</p>
-                <div class="tabular-nums" style="margin-top:0.35rem;font-size:var(--font-size-12);color:var(--color-text-secondary);">
-                  ${esc(a.issuer)} · ${esc(CITY_LABELS[a.city])} · Sinc. ${esc(a.syncedAt)} · ${esc(formatRemainingTtl(a))}
-                </div>
+  function renderDashboardQuickCards() {
+    const sec = document.getElementById('dashboard-quick-cards');
+    if (!sec) return;
+    const roads = filterRoadsByCity();
+    const worstRoad = roads.find((r) => r.severity === 'critical') || roads.find((r) => r.severity === 'warning') || roads[0];
+    const cityKey = state.city === 'all' ? 'ushuaia' : state.city;
+    const w = state.weather.byCity[cityKey];
+    const totalAlerts = cachedAlerts.critical.length + cachedAlerts.warning.length + cachedAlerts.info.length;
+    const activePharm = getActivePharmacyForCity();
+
+    sec.innerHTML = `
+      <div class="dash-quick-grid">
+        <div class="dash-quick-card">
+          <div>
+            <div style="font-size:var(--font-size-12);font-weight:700;color:var(--color-text-secondary);">CLIMA ACTUAL · ${esc(CITY_LABELS[cityKey])}</div>
+            <div class="tabular-nums" style="margin-top:0.35rem;font-size:var(--font-size-20);font-weight:700;color:var(--color-brand);">
+              ${w ? `${w.temp}°C · ${esc(w.condition)}` : 'Consultando Open-Meteo...'}
+            </div>
+            <div class="tabular-nums" style="margin-top:0.2rem;font-size:var(--font-size-12);color:var(--color-text-secondary);">
+              ${w ? `Mín ${w.min}° / Máx ${w.max}° · Viento ${w.wind} km/h (ráf. ${w.gusts} km/h)` : '3 ciudades en vivo'}
+            </div>
+          </div>
+          <div>
+            <button class="tool-btn" type="button" data-nav="weather-alerts">Ver Clima y Alertas</button>
+          </div>
+        </div>
+
+        <div class="dash-quick-card">
+          <div>
+            <div style="font-size:var(--font-size-12);font-weight:700;color:var(--color-text-secondary);">RUTAS Y DEFENSA CIVIL</div>
+            <div style="margin-top:0.35rem;font-size:var(--font-size-16);font-weight:700;" class="${worstRoad?.severity === 'critical' ? 'tone-critical' : worstRoad?.severity === 'warning' ? 'tone-warning' : 'tone-info'}">
+              ${worstRoad ? `${esc(worstRoad.segment)}: ${esc(worstRoad.status)}` : 'Rutas transitables'}
+            </div>
+            <div class="tabular-nums" style="margin-top:0.2rem;font-size:var(--font-size-12);color:var(--color-text-secondary);">
+              ${totalAlerts > 0 ? `${totalAlerts} ${totalAlerts === 1 ? 'alerta o aviso vigente' : 'alertas y avisos vigentes'}` : 'Sin alertas vigentes'} · ${activePharm ? `Farmacia: ${esc(activePharm.nombre)}` : 'Farmacia de turno'}
+            </div>
+          </div>
+          <div>
+            <button class="tool-btn" type="button" data-nav="weather-alerts">Abrir panel operativo</button>
+          </div>
+        </div>
+
+        <div class="dash-quick-card">
+          <div>
+            <div style="font-size:var(--font-size-12);font-weight:700;color:var(--color-text-secondary);">FEED DE NOTICIAS</div>
+            <div class="tabular-nums" style="margin-top:0.35rem;font-size:var(--font-size-20);font-weight:700;color:var(--color-brand);">
+              ${cachedProcessed.active.length} notas vigentes
+            </div>
+            <div style="margin-top:0.2rem;font-size:var(--font-size-12);color:var(--color-text-secondary);">
+              Local TDF por ciudad, cables nacionales, redes sociales y carpetas
+            </div>
+          </div>
+          <div>
+            <button class="tool-btn primary" type="button" data-nav="feed">Ir al Feed (Noticias)</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderDashboardFeatured() {
+    const sec = document.getElementById('dashboard-featured');
+    if (!sec) return;
+    const list = getFilteredArticlesForFeed();
+    const localAll = list.filter((a) => a.ambito === 'provincial' && (state.city === 'all' || a.ciudad === state.city));
+    const featured = localAll[0] || list[0] || null;
+    if (!featured) {
+      sec.innerHTML = '';
+      return;
+    }
+    sec.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+        <h2 class="section-title" style="font-size:var(--font-size-16);">Destacada · ${esc(getTimeSlotLabel())}</h2>
+        <button class="tool-btn" type="button" data-nav="feed">Ver todo el Feed</button>
+      </div>
+      <article class="hero-card" data-open-id="${esc(featured.id)}">
+        <div class="hero-visual visual-${esc(featured.temaVisual || 'brand-austral')}">
+          <span style="font-size:var(--font-size-12);font-weight:600;opacity:0.9;">${esc(featured.groupedSources.join(' + '))}</span>
+        </div>
+        <div class="hero-body">
+          <div>
+            <h3 class="hero-title">${esc(featured.cleanTitle)}</h3>
+            <p class="hero-lead" style="margin-top:0.5rem;">${esc(featured.cleanBajada)}</p>
+          </div>
+          <div style="padding-top:0.65rem;border-top:1px solid var(--color-border-subtle);">
+            ${renderMetaRow(featured)}
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderDashboardLocalPreview() {
+    const sec = document.getElementById('dashboard-local-preview');
+    if (!sec) return;
+    const list = getFilteredArticlesForFeed();
+    const localItems = list
+      .filter((a) => a.ambito === 'provincial' && (state.city === 'all' || a.ciudad === state.city))
+      .slice(1, 7);
+    if (!localItems.length) {
+      sec.innerHTML = '';
+      return;
+    }
+    sec.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+        <h2 class="section-title" style="font-size:var(--font-size-16);">Últimas en Tierra del Fuego</h2>
+        <button class="tool-btn" type="button" data-nav="feed">Explorar Feed completo</button>
+      </div>
+      <div class="local-grid">
+        ${localItems
+          .map(
+            (a) => `
+          <article class="compact-card" data-open-id="${esc(a.id)}">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--color-brand);margin-bottom:0.2rem;">${esc(CITY_LABELS[a.ciudad || 'all'])}</div>
+              <h3 class="compact-title">${esc(a.cleanTitle)}</h3>
+            </div>
+            ${renderMetaRow(a)}
+          </article>`
+          )
+          .join('')}
+      </div>`;
+  }
+
+  function renderWeatherLiveSection() {
+    const sec = document.getElementById('weather-live-section');
+    if (!sec) return;
+    const cities = state.city === 'all' ? ['ushuaia', 'rio_grande', 'tolhuin'] : [state.city];
+    const items = cities.map((k) => state.weather.byCity[k]).filter(Boolean);
+
+    sec.innerHTML = `
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">Clima en vivo · Tierra del Fuego</h2>
+          <p class="section-subtitle">Datos meteorológicos actualizados vía Open-Meteo${state.weather.syncedAt ? ` · Sinc. ${formatHour(state.weather.syncedAt)}` : ''}</p>
+        </div>
+        <button id="btn-refresh-weather" class="tool-btn" type="button">${ICONS.refresh}<span>Actualizar clima</span></button>
+      </div>
+      <div class="panel-body">
+        ${
+          state.weather.status === 'error'
+            ? `<div class="alert-critical" style="padding:0.75rem;border-radius:10px;">No se pudieron obtener los datos meteorológicos en este momento. Tocá "Actualizar clima" para reintentar.</div>`
+            : !items.length
+            ? `<p style="margin:0;color:var(--color-text-secondary);font-size:var(--font-size-14);">Consultando temperaturas y vientos en vivo...</p>`
+            : `<div class="weather-grid">
+                ${items
+                  .map(
+                    (w) => `
+                  <div class="weather-card ${state.city === w.id ? 'active-city' : ''}">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                      <strong style="font-size:var(--font-size-16);">${esc(w.name)}</strong>
+                      <span style="font-size:var(--font-size-12);font-weight:600;color:var(--color-text-secondary);">${esc(w.condition)}</span>
+                    </div>
+                    <div class="weather-temp tabular-nums">${w.temp}°C</div>
+                    <div class="tabular-nums" style="font-size:var(--font-size-12);color:var(--color-text-secondary);">
+                      Sensación ${w.feelsLike}° · Mín ${w.min}° / Máx ${w.max}°
+                    </div>
+                    <div class="meta-row tabular-nums" style="padding-top:0.45rem;border-top:1px solid var(--color-border-subtle);">
+                      <span>Viento ${w.wind} km/h (ráf. ${w.gusts})</span>
+                      <span>Hum. ${w.humidity}% · Lluv. ${w.rainProb}%</span>
+                    </div>
+                  </div>`
+                  )
+                  .join('')}
+              </div>`
+        }
+      </div>`;
+
+    document.getElementById('btn-refresh-weather')?.addEventListener('click', loadWeatherLive);
+  }
+
+  function renderAlertsFullSection() {
+    const sec = document.getElementById('alerts-full-section');
+    if (!sec) return;
+    const allActive = [...cachedAlerts.critical, ...cachedAlerts.warning, ...cachedAlerts.info];
+
+    const renderCard = (a) => {
+      const cls = a.severity === 'critical' ? 'alert-critical' : a.severity === 'warning' ? 'alert-warning' : 'alert-info';
+      const tone = a.severity === 'critical' ? 'tone-critical' : a.severity === 'warning' ? 'tone-warning' : 'tone-info';
+      const lvl = a.severity === 'critical' ? 'CRÍTICA' : a.severity === 'warning' ? 'PRECAUCIÓN' : 'INFORMATIVA';
+      return `
+        <article class="${cls}" style="border-radius:var(--radius-md);padding:0.85rem 1rem;">
+          <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+            <span class="${tone}" style="margin-top:2px;">${a.severity === 'info' ? ICONS.info : ICONS.alert}</span>
+            <div style="flex:1;min-width:0;">
+              <div class="${tone}" style="font-size:11px;font-weight:700;">${lvl} · ${esc(a.issuer)} · ${esc(CITY_LABELS[a.city])}</div>
+              <h3 style="margin:0.2rem 0 0;font-size:var(--font-size-14);font-weight:700;">${esc(a.title)}</h3>
+              <p style="margin:0.25rem 0 0;font-size:var(--font-size-14);color:var(--color-text-secondary);">${esc(a.description)}</p>
+              <div class="tabular-nums" style="margin-top:0.35rem;font-size:var(--font-size-12);color:var(--color-text-secondary);">
+                Sinc. ${esc(a.syncedAt)} · Vigencia: ${esc(formatRemainingTtl(a))}
               </div>
             </div>
-          </article>`
-        )
-        .join('');
-    } else {
-      infoSec.hidden = true;
-      infoSec.innerHTML = '';
-    }
+          </div>
+        </article>`;
+    };
 
+    sec.innerHTML = `
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">Alertas de Defensa Civil y Vialidad · ${esc(CITY_LABELS[state.city])}</h2>
+          <p class="section-subtitle">Clasificadas por severidad (Crítica · Precaución · Informativa) con vencimiento TTL automático</p>
+        </div>
+        <span class="tabular-nums" style="font-size:var(--font-size-12);font-weight:600;color:var(--color-text-secondary);">
+          ${allActive.length} activas${cachedAlerts.archived.length ? ` · ${cachedAlerts.archived.length} vencidas` : ''}
+        </span>
+      </div>
+      <div class="panel-body">
+        ${
+          !allActive.length
+            ? `<div class="alert-info" style="border-radius:var(--radius-md);padding:0.8rem 1rem;font-size:var(--font-size-14);">Sin alertas activas para ${esc(CITY_LABELS[state.city])} en este momento.</div>`
+            : `<div style="display:flex;flex-direction:column;gap:0.6rem;">${allActive.map(renderCard).join('')}</div>`
+        }
+      </div>`;
+  }
+
+  function renderPharmacyDetailSection() {
+    const sec = document.getElementById('pharmacy-detail-section');
+    if (!sec) return;
+    const pharmCityName = state.city === 'all' ? 'Ushuaia' : CITY_LABELS[state.city];
+    const activePharm = getActivePharmacyForCity();
+
+    sec.innerHTML = `
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title" style="font-size:var(--font-size-16);">Farmacia de Turno · ${esc(pharmCityName)}</h2>
+          <p class="section-subtitle">Turno vigente en la ciudad seleccionada</p>
+        </div>
+        <button id="btn-refresh-pharm-panel" class="tool-btn" type="button">${ICONS.refresh}<span>Actualizar turno</span></button>
+      </div>
+      <div class="panel-body">
+        ${
+          state.pharmacies.status === 'error'
+            ? `<div class="alert-critical" style="border-radius:var(--radius-md);padding:0.8rem 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
+                <div>
+                  <div style="font-size:var(--font-size-14);font-weight:700;">${esc(state.pharmacies.error)}</div>
+                  <div style="font-size:var(--font-size-12);color:var(--color-text-secondary);">Verificá tu conexión o intentá nuevamente.</div>
+                </div>
+                <button id="btn-retry-pharm-panel" class="tool-btn" type="button" style="background:var(--color-alert-critical);color:#fff;border-color:var(--color-alert-critical);">Reintentar</button>
+              </div>`
+            : !activePharm
+            ? `<p style="margin:0;font-size:var(--font-size-14);color:var(--color-text-secondary);">Consultando farmacia de turno...</p>`
+            : `<div class="mini-box" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:var(--font-size-16);font-weight:700;">${esc(activePharm.nombre)}</div>
+                  <div style="font-size:var(--font-size-14);color:var(--color-text-secondary);margin-top:0.15rem;">
+                    ${esc(activePharm.direccion)} · Tel. ${esc(activePharm.telefono)}
+                  </div>
+                  <div class="tabular-nums" style="font-size:var(--font-size-12);color:var(--color-text-secondary);margin-top:0.2rem;">
+                    Horario: ${esc(activePharm.horario)}${state.pharmacies.isFallbackTodo ? ' · Respaldo local (TODO: API Colegios Farmacéuticos)' : ''}
+                  </div>
+                </div>
+              </div>`
+        }
+      </div>`;
+
+    document.getElementById('btn-refresh-pharm-panel')?.addEventListener('click', loadPharmacies);
+    document.getElementById('btn-retry-pharm-panel')?.addEventListener('click', loadPharmacies);
+  }
+
+  function renderArchiveNotice() {
     const archWrap = document.getElementById('archive-notice-wrap');
+    if (!archWrap) return;
     const archArtCount = cachedProcessed.archivedOld.length;
     const archAlertCount = cachedAlerts.archived.length;
     if (archArtCount > 0 || archAlertCount > 0) {
@@ -1420,7 +1764,7 @@
         </div>
       </div>`;
 
-    document.getElementById('btn-back-home-saved')?.addEventListener('click', () => { state.view = 'home'; renderAll(); });
+    document.getElementById('btn-back-home-saved')?.addEventListener('click', () => setView('dashboard'));
   }
 
   function renderDirectoryView() {
@@ -1481,7 +1825,7 @@
     document.getElementById('dir-group-city')?.addEventListener('click', () => { state.directoryGroupBy = 'city'; renderDirectoryView(); });
     document.getElementById('dir-group-cat')?.addEventListener('click', () => { state.directoryGroupBy = 'category'; renderDirectoryView(); });
     document.getElementById('dir-search')?.addEventListener('input', (e) => { state.directoryQuery = e.target.value; renderDirectoryView(); });
-    document.getElementById('btn-back-home-dir')?.addEventListener('click', () => { state.view = 'home'; renderAll(); });
+    document.getElementById('btn-back-home-dir')?.addEventListener('click', () => setView('dashboard'));
   }
 
   /* ========================================================================
@@ -1597,11 +1941,17 @@
   }
 
   function bindEvents() {
+    document.getElementById('btn-sidebar-toggle')?.addEventListener('click', () => {
+      if (state.sidebarOpen) closeSidebar();
+      else openSidebar();
+    });
+    document.getElementById('btn-sidebar-close')?.addEventListener('click', closeSidebar);
+    document.getElementById('sidebar-backdrop')?.addEventListener('click', closeSidebar);
+
     document.getElementById('brand-home').addEventListener('click', (e) => {
       e.preventDefault();
-      state.view = 'home';
       state.activeFolderId = null;
-      renderAll();
+      setView('dashboard');
     });
 
     document.getElementById('btn-global-search').addEventListener('click', openGlobalSearch);
@@ -1610,13 +1960,15 @@
     document.getElementById('global-search-archived').addEventListener('change', renderGlobalSearchResults);
 
     document.getElementById('btn-nav-saved').addEventListener('click', () => {
-      state.view = state.view === 'saved' ? 'home' : 'saved';
-      renderAll();
+      setView(state.view === 'saved' ? 'dashboard' : 'saved');
     });
 
     document.getElementById('btn-nav-directory').addEventListener('click', () => {
-      state.view = state.view === 'directory' ? 'home' : 'directory';
-      renderAll();
+      setView(state.view === 'directory' ? 'dashboard' : 'directory');
+    });
+
+    window.addEventListener('hashchange', () => {
+      setView(resolveViewFromHash(), { scrollTop: false, updateHash: false });
     });
 
     document.getElementById('btn-font-scale').addEventListener('click', () => {
@@ -1647,10 +1999,11 @@
     });
 
     document.getElementById('ind-road').addEventListener('click', () => {
-      state.view = 'home';
       state.roadsExpanded = true;
-      renderAll();
-      document.getElementById('estado-rutas-tdf')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setView('weather-alerts', { scrollTop: false });
+      setTimeout(() => {
+        document.getElementById('estado-rutas-tdf')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
     });
 
     document.getElementById('ind-alert').addEventListener('click', () => {
@@ -1708,18 +2061,31 @@
     });
 
     document.addEventListener('click', (e) => {
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        setView(navBtn.dataset.nav);
+        return;
+      }
       const catBtn = e.target.closest('[data-cat]');
       if (catBtn) {
         state.activeFolderId = null;
         state.category = catBtn.dataset.cat;
         localStorage.setItem(KEYS.category, state.category);
-        renderAll();
+        if (state.view === 'dashboard') {
+          setView('feed', { scrollTop: false });
+        } else {
+          renderAll();
+        }
         return;
       }
       const folderBtn = e.target.closest('[data-folder]');
       if (folderBtn) {
         state.activeFolderId = state.activeFolderId === folderBtn.dataset.folder ? null : folderBtn.dataset.folder;
-        renderAll();
+        if (state.view === 'dashboard' && state.activeFolderId) {
+          setView('feed', { scrollTop: false });
+        } else {
+          renderAll();
+        }
         return;
       }
       if (e.target.closest('#btn-toggle-folder-form')) {
@@ -1785,6 +2151,7 @@
         e.preventDefault();
         openGlobalSearch();
       } else if (e.key === 'Escape') {
+        closeSidebar();
         closeReader();
         closeGlobalSearch();
       }
@@ -1831,6 +2198,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     restoreState();
+    state.view = resolveViewFromHash();
     updateThemeAndFontLabels();
     bindEvents();
     syncAllData();

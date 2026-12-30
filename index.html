@@ -33,7 +33,11 @@
   <div class="sticky-chrome">
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#inicio" id="brand-home" class="brand" aria-label="Alfa y Omega Noticias - Inicio">
+        <button id="btn-sidebar-toggle" class="tool-btn sidebar-toggle-btn" type="button" aria-label="Abrir menú lateral" aria-controls="app-sidebar" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <a href="#dashboard" id="brand-home" class="brand" aria-label="Alfa y Omega Noticias - Dashboard">
           <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-logo" />
           <div class="brand-titles">
             <h1 class="brand-name">Alfa y Omega <span>Noticias</span></h1>
@@ -139,47 +143,124 @@
     </nav>
   </div>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main id="contenido-principal" class="container main-layout">
-    <!-- VISTA INICIO -->
-    <div id="view-home" style="display:flex;flex-direction:column;gap:1.25rem;">
-      <!-- 1. Banner rojo NO DESCARTABLE de alertas críticas confirmadas -->
+  <!-- ESTRUCTURA CON MENÚ LATERAL + CONTENIDO PRINCIPAL -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+  <div class="container app-shell">
+    <!-- MENÚ LATERAL -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Navegación principal">
+      <div class="sidebar-mobile-head">
+        <span class="sidebar-brand-label">Secciones</span>
+        <button id="btn-sidebar-close" class="tool-btn" type="button" aria-label="Cerrar menú lateral">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menú principal">
+        <div class="sidebar-group-title">Navegación</div>
+
+        <button class="sidebar-nav-btn active" type="button" data-nav="dashboard">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span class="sidebar-nav-text">Dashboard (Inicio)</span>
+        </button>
+
+        <button class="sidebar-nav-btn" type="button" data-nav="feed">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          <span class="sidebar-nav-text">Feed (Noticias)</span>
+        </button>
+
+        <button class="sidebar-nav-btn" type="button" data-nav="weather-alerts">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M13 12l-2 4h3l-2 4"/></svg>
+          <span class="sidebar-nav-text">Clima y Alertas</span>
+          <span id="sidebar-alerts-badge" class="count-badge tabular-nums" hidden>0</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-group-title">Biblioteca</div>
+
+        <button class="sidebar-nav-btn" type="button" data-nav="saved">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="sidebar-nav-text">Guardadas</span>
+          <span id="sidebar-saved-counter" class="count-badge tabular-nums">0</span>
+        </button>
+
+        <button class="sidebar-nav-btn" type="button" data-nav="directory">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span class="sidebar-nav-text">Directorio de fuentes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-line">
+          <span class="sidebar-status-dot"></span>
+          <span id="sidebar-city-status">Toda TDF</span>
+        </div>
+        <div id="sidebar-sync-status" class="tabular-nums">Sincronizando...</div>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="contenido-principal" class="main-layout">
+      <!-- Banner rojo NO DESCARTABLE de alertas críticas confirmadas (visible en todas las secciones) -->
       <section id="critical-alerts-banner" aria-label="Alertas críticas vigentes" hidden></section>
 
-      <!-- 2. Resumen automático diario (Fase 3 #4) -->
-      <section id="daily-summary-section" class="panel" aria-label="Resumen automático del día"></section>
+      <!-- VISTA 1: DASHBOARD (INICIO) -->
+      <div id="view-dashboard" class="view-stack">
+        <!-- Resumen automático diario (Fase 3 #4) -->
+        <section id="daily-summary-section" class="panel" aria-label="Resumen automático del día"></section>
 
-      <!-- 3. Centro de Automatizaciones: Push por ciudad + Confirmación editorial + Fuentes oficiales (Fase 3 #1, #3, #5) -->
-      <section id="automation-center-section" aria-label="Automatizaciones y fuentes oficiales"></section>
+        <!-- Accesos rápidos del Dashboard (Clima + Rutas/Alertas + Feed) -->
+        <section id="dashboard-quick-cards" aria-label="Resumen operativo de Tierra del Fuego"></section>
 
-      <!-- 4. Módulo único de Estado de Rutas TDF (Fase 1 #1) -->
-      <section id="estado-rutas-tdf" class="panel" aria-label="Estado unificado de rutas de Tierra del Fuego"></section>
+        <!-- Destacada de la franja horaria en portada -->
+        <section id="dashboard-featured" aria-label="Noticia destacada de la franja"></section>
 
-      <!-- 5. Alertas informativas (Nivel 3, verde azulado, sin badge) + Registro de archivado -->
-      <section id="info-alerts-section" aria-label="Avisos informativos" hidden></section>
-      <div id="archive-notice-wrap" hidden></div>
+        <!-- Vista previa Local TDF -->
+        <section id="dashboard-local-preview" aria-label="Últimas noticias locales"></section>
 
-      <!-- 6. Feed en 3 niveles visuales (Destacada por franja · Local TDF por ciudad · Otras noticias colapsada) -->
-      <section id="tier-1-featured" aria-label="Noticia destacada"></section>
-      <section id="tier-2-local" aria-label="Noticias locales agrupadas por ciudad"></section>
-      <section id="tier-3-other" class="panel" aria-label="Otras noticias nacionales e internacionales"></section>
+        <!-- Alta de Newsletter -->
+        <section id="newsletter-section" class="panel" aria-label="Newsletter Alfa y Omega Noticias"></section>
+      </div>
 
-      <!-- 7. Tabla paginada de Últimas noticias con filtro visible por categoría (Fase 2 #6) -->
-      <section id="latest-paginated-section" class="panel" aria-label="Últimas noticias"></section>
+      <!-- VISTA 2: FEED (NOTICIAS) -->
+      <div id="view-feed" class="view-stack" hidden>
+        <div id="archive-notice-wrap" hidden></div>
 
-      <!-- 8. Módulo único de Redes Sociales con pestañas por cuenta, sin autoplay (Fase 2 #5) -->
-      <section id="social-tabs-section" class="panel" aria-label="Redes sociales fueguinas"></section>
+        <!-- Feed en 3 niveles visuales (Destacada · Local TDF por ciudad · Otras noticias colapsada) -->
+        <section id="tier-1-featured" aria-label="Noticia destacada"></section>
+        <section id="tier-2-local" aria-label="Noticias locales agrupadas por ciudad"></section>
+        <section id="tier-3-other" class="panel" aria-label="Otras noticias nacionales e internacionales"></section>
 
-      <!-- 9. Alta de Newsletter con frecuencia configurable (Fase 4 #5) -->
-      <section id="newsletter-section" class="panel" aria-label="Newsletter Alfa y Omega Noticias"></section>
-    </div>
+        <!-- Tabla paginada de Últimas noticias con filtro visible por categoría -->
+        <section id="latest-paginated-section" class="panel" aria-label="Últimas noticias"></section>
 
-    <!-- VISTA GUARDADAS / LEER MÁS TARDE (Fase 4 #3) -->
-    <section id="view-saved" hidden></section>
+        <!-- Módulo único de Redes Sociales con pestañas por cuenta, sin autoplay -->
+        <section id="social-tabs-section" class="panel" aria-label="Redes sociales fueguinas"></section>
+      </div>
 
-    <!-- VISTA DIRECTORIO DE FUENTES (Fase 4 #6) -->
-    <section id="view-directory" hidden></section>
-  </main>
+      <!-- VISTA 3: CLIMA Y ALERTAS -->
+      <div id="view-weather-alerts" class="view-stack" hidden>
+        <!-- Clima en vivo de Ushuaia, Río Grande y Tolhuin -->
+        <section id="weather-live-section" class="panel" aria-label="Clima en vivo Tierra del Fuego"></section>
+
+        <!-- Alertas activas (Defensa Civil / Vialidad) por severidad -->
+        <section id="alerts-full-section" class="panel" aria-label="Alertas activas de Defensa Civil y Vialidad"></section>
+
+        <!-- Módulo único de Estado de Rutas TDF -->
+        <section id="estado-rutas-tdf" class="panel" aria-label="Estado unificado de rutas de Tierra del Fuego"></section>
+
+        <!-- Farmacia de turno detallada -->
+        <section id="pharmacy-detail-section" class="panel" aria-label="Farmacia de turno"></section>
+
+        <!-- Centro de Automatizaciones: Push por ciudad + Confirmación editorial + Fuentes oficiales -->
+        <section id="automation-center-section" aria-label="Automatizaciones y fuentes oficiales"></section>
+      </div>
+
+      <!-- VISTA GUARDADAS / LEER MÁS TARDE -->
+      <section id="view-saved" hidden></section>
+
+      <!-- VISTA DIRECTORIO DE FUENTES -->
+      <section id="view-directory" hidden></section>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -193,7 +274,7 @@
   <div id="modal-reader" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
     <div class="modal-card">
       <div class="modal-head">
-        <span id="reader-meta-top" style="font-size:var(--font-size-12);font-weight:600;color:var(--color-text-secondary);"></span>
+        <span id="reader-meta-top" style="font-size:var(--font-size-12);font-weight:600;color:var(--color-text-secondary);min-width:0;flex:1 1 140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
         <div style="display:flex;align-items:center;gap:0.4rem;">
           <button id="reader-save-btn" class="tool-btn" type="button">Guardar</button>
           <button id="reader-share-btn" class="tool-btn" type="button">Compartir</button>
