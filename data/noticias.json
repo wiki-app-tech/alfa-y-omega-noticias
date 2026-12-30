@@ -1,192 +1,256 @@
 {
   "sitio": {
-    "nombre": "Alfa y Omega Noticias",
-    "siglas": "ΑΩ",
-    "lema": "Información clara, actual y verificada de principio a fin",
-    "edicion": "Edición Digital",
-    "correo": "redaccion@alfayomeganoticias.com",
-    "ubicacion": "Argentina"
+    "nombre": "Alfa y Omega Noticias — Información al día",
+    "lema": "Portal informativo de Tierra del Fuego: alertas, rutas, farmacias y actualidad",
+    "correo": "redaccion@alfayomeganoticias.com"
   },
-  "ultimoMomento": [
-    "Bienvenidos al nuevo portal digital de Alfa y Omega Noticias en GitHub Pages.",
-    "Actualización continua: locales, nacionales, economía, tecnología, cultura y deportes.",
-    "Accedé a nuestras secciones temáticas, búsqueda instantánea y lectura rápida desde cualquier dispositivo.",
-    "Podés guardar noticias favoritas y compartir enlaces directos a cada artículo."
-  ],
-  "accesosRapidos": [
-    {
-      "titulo": "Últimas Noticias",
-      "descripcion": "Cobertura cronológica de las novedades del día.",
-      "icono": "bolt",
-      "accion": "categoria",
-      "valor": "Todas"
-    },
-    {
-      "titulo": "Edición Local",
-      "descripcion": "Información regional, servicios y comunidad.",
-      "icono": "map",
-      "accion": "categoria",
-      "valor": "Locales"
-    },
-    {
-      "titulo": "Economía y Mercados",
-      "descripcion": "Indicadores, empleo, finanzas y análisis.",
-      "icono": "chart",
-      "accion": "categoria",
-      "valor": "Economía"
-    },
-    {
-      "titulo": "Guardadas",
-      "descripcion": "Tus artículos marcados para leer más tarde.",
-      "icono": "bookmark",
-      "accion": "guardadas",
-      "valor": "guardadas"
-    }
-  ],
   "noticias": [
     {
-      "id": "lanzamiento-portal-digital-alfa-y-omega",
-      "titulo": "Alfa y Omega Noticias estrena su portal digital con acceso ágil y cobertura multiplataforma",
-      "bajada": "La nueva plataforma reúne las secciones clave del día, lectura sin distracciones, modo oscuro y herramientas para guardar y compartir artículos desde cualquier dispositivo.",
-      "categoria": "Locales",
+      "id": "ush-conectividad-garibaldi",
+      "titulo": "Avanzan las obras de conectividad y mejora de infraestructura en barrios de Ushuaia #Ushuaia #Obras",
+      "bajada": "El plan contempla tendido de fibra óptica, renovación de luminarias LED y mejoras de transitabilidad en accesos clave de la capital fueguina.",
+      "categoria": "locales",
+      "ambito": "provincial",
+      "ciudad": "ushuaia",
+      "fuente": "Alfa y Omega Noticias",
       "autor": "Redacción Alfa y Omega",
-      "fecha": "2026-12-29",
-      "lectura": "3 min",
-      "destacada": true,
-      "masLeida": true,
-      "temaVisual": "editorial-navy",
-      "etiquetas": ["Portal", "Edición Digital", "Lanzamiento"],
+      "fecha": "2026-12-30T09:10:00-03:00",
+      "temaVisual": "brand-austral",
+      "link": "https://wiki-app-tech.github.io/alfa-y-omega-noticias/",
       "contenido": [
-        "Alfa y Omega Noticias presenta oficialmente su nuevo sitio de acceso digital, diseñado para ofrecer información ordenada, rápida y accesible desde teléfonos móviles, tabletas y computadoras de escritorio.",
-        "La propuesta editorial apuesta por una lectura clara y directa: portada jerarquizada con la noticia principal del día, una barra de último momento y filtros instantáneos por categoría para encontrar cada tema sin demoras.",
-        "Además, el portal incorpora un buscador en tiempo real, selector de tema claro y oscuro, y una lista personal de noticias guardadas para retomar lecturas pendientes cuando el lector lo desee.",
-        "Desde la redacción destacaron que el sitio está preparado para actualizarse de manera ágil mediante el archivo central de noticias, facilitando incorporar nuevos informes, entrevistas, enlaces de transmisión y canales oficiales en pocos segundos."
+        "Organismos provinciales y municipales detallaron el avance de obras prioritarias de infraestructura urbana y conectividad en distintos barrios de Ushuaia.",
+        "Los trabajos incluyen tendido subterráneo de fibra óptica, recambio de luminarias por tecnología LED y reacondicionamiento de calles colectoras antes del cambio de temporada.",
+        "Desde la redacción de Alfa y Omega Noticias se actualizará semanalmente el cronograma de desvíos y cortes programados por barrio."
       ]
     },
     {
-      "id": "agenda-infraestructura-conectividad-regional",
-      "titulo": "Impulsan obras de conectividad y modernización de servicios públicos para el próximo año",
-      "bajada": "El plan contempla mejoras en redes de fibra óptica, digitalización de trámites ciudadanos y renovación de nodos energéticos en zonas estratégicas.",
-      "categoria": "Locales",
-      "autor": "Sofía Pereyra",
-      "fecha": "2026-12-29",
-      "lectura": "4 min",
-      "destacada": false,
-      "masLeida": true,
-      "temaVisual": "sky-teal",
-      "etiquetas": ["Infraestructura", "Servicios", "Conectividad"],
+      "id": "ush-conectividad-garibaldi-dup",
+      "titulo": "Avanzan obras de conectividad y mejora de infraestructura en barrios de Ushuaia",
+      "bajada": "El municipio y la provincia coordinan el despliegue de fibra óptica y luminarias LED en accesos de Ushuaia.",
+      "categoria": "locales",
+      "ambito": "provincial",
+      "ciudad": "ushuaia",
+      "fuente": "Infofueguina",
+      "autor": "Corresponsalía Ushuaia",
+      "fecha": "2026-12-30T08:55:00-03:00",
+      "temaVisual": "brand-austral",
+      "link": "https://www.infofueguina.com/",
       "contenido": [
-        "Autoridades y organismos técnicos presentaron el cronograma de obras prioritarias orientadas a fortalecer la infraestructura de telecomunicaciones y servicios esenciales durante el próximo ciclo anual.",
-        "Entre los ejes centrales se destacan el tendido de nuevos tramos de fibra óptica, la ampliación de cobertura en barrios periféricos y la puesta en marcha de ventanillas digitales para agilizar gestiones cotidianas.",
-        "Especialistas del sector subrayaron que reducir la brecha de conectividad tiene un impacto directo en la educación a distancia, el comercio local y el acceso equitativo a servicios de salud."
+        "Nota duplicada de otra fuente para demostrar la fusión automática por fingerprint de texto con fuentes agrupadas."
       ]
     },
     {
-      "id": "panorama-economico-pymes-exportaciones",
-      "titulo": "Balance económico: las pymes tecnológicas y de servicios lideran la creación de empleo formal",
-      "bajada": "Un relevamiento sectorial muestra crecimiento sostenido en servicios basados en el conocimiento y mayor adopción de herramientas digitales en comercios.",
-      "categoria": "Economía",
+      "id": "rg-empleo-industria-pymes",
+      "titulo": "Balance en Río Grande: pymes tecnológicas y de servicios lideran la creación de empleo formal #RioGrande #Economia",
+      "bajada": "El relevamiento de cierre de año refleja mayor adopción digital en comercios locales y crecimiento sostenido del sector industrial y logístico.",
+      "categoria": "economia",
+      "ambito": "provincial",
+      "ciudad": "rio_grande",
+      "fuente": "El Sureño",
       "autor": "Martín Alarcón",
-      "fecha": "2026-12-28",
-      "lectura": "5 min",
-      "destacada": false,
-      "masLeida": true,
-      "temaVisual": "gold-amber",
-      "etiquetas": ["Economía", "Pymes", "Empleo"],
+      "fecha": "2026-12-30T08:20:00-03:00",
+      "temaVisual": "glacier-blue",
+      "link": "https://www.surenio.com.ar/",
       "contenido": [
-        "El cierre de año deja señales positivas para el entramado de pequeñas y medianas empresas vinculadas a servicios digitales, logística y producción de valor agregado.",
-        "De acuerdo con cámaras empresarias, la incorporación de plataformas de facturación electrónica, pagos inmediatos y ventas en línea permitió a miles de comercios sostener su volumen de operaciones y ampliar mercados regionales.",
-        "Para el primer trimestre del próximo año, los analistas proyectan que el acceso al crédito productivo y la capacitación técnica serán factores determinantes para consolidar esta tendencia."
+        "Cámaras empresarias de Río Grande destacaron un cierre de año con señales positivas para pymes de servicios digitales, logística portuaria y comercios modernizados.",
+        "La capacitación técnica y el acceso a crédito productivo serán ejes centrales para sostener los puestos de trabajo durante el primer trimestre."
       ]
     },
     {
-      "id": "agenda-nacional-debate-presupuestario-federal",
-      "titulo": "Agenda nacional: gobernadores y legisladores coordinan prioridades federales de inversión",
-      "bajada": "Las mesas técnicas revisan partidas destinadas a transporte, educación superior y programas de desarrollo productivo en las provincias.",
-      "categoria": "Nacionales",
-      "autor": "Luciana Méndez",
-      "fecha": "2026-12-28",
-      "lectura": "4 min",
-      "destacada": false,
-      "masLeida": true,
-      "temaVisual": "crimson-slate",
-      "etiquetas": ["Nacionales", "Política", "Federalismo"],
-      "contenido": [
-        "Representantes provinciales y referentes parlamentarios mantuvieron una serie de encuentros para definir los lineamientos de inversión pública y cooperación interjurisdiccional de cara al nuevo período legislativo.",
-        "Las conversaciones giraron en torno a corredores viales, financiamiento universitario y esquemas de incentivo para economías regionales que buscan ampliar su capacidad exportadora.",
-        "Se espera que en las próximas semanas se difunda el documento de consenso con los proyectos que tendrán tratamiento prioritario en comisión."
-      ]
-    },
-    {
-      "id": "inteligencia-artificial-herramientas-educacion",
-      "titulo": "Educación y tecnología: crecen los programas de alfabetización digital e inteligencia artificial en escuelas",
-      "bajada": "Docentes y estudiantes incorporan guías de uso responsable, verificación de fuentes y proyectos prácticos de programación aplicada.",
-      "categoria": "Tecnología",
-      "autor": "Federico Salgado",
-      "fecha": "2026-12-27",
-      "lectura": "4 min",
-      "destacada": false,
-      "masLeida": false,
-      "temaVisual": "indigo-cyber",
-      "etiquetas": ["Tecnología", "Educación", "IA"],
-      "contenido": [
-        "Instituciones educativas de nivel secundario y superior suman talleres orientados a comprender cómo funcionan los modelos de inteligencia artificial y cómo evaluar críticamente la información que circula en internet.",
-        "Los programas hacen especial énfasis en la verificación periodística de datos, el cuidado de la privacidad y el desarrollo de proyectos comunitarios con software abierto.",
-        "Docentes participantes señalaron que la combinación de pensamiento crítico y práctica tecnológica prepara mejor a los jóvenes para los desafíos laborales actuales."
-      ]
-    },
-    {
-      "id": "festival-cultural-musica-cine-independiente",
-      "titulo": "Cultura abierta: anuncian la grilla de verano con ciclos de cine, música en vivo y ferias del libro",
-      "bajada": "Espacios culturales, bibliotecas populares y plazas públicas ofrecerán actividades gratuitas para toda la familia durante enero y febrero.",
-      "categoria": "Cultura",
+      "id": "tol-turismo-lago-fagnano",
+      "titulo": "Tolhuin prepara su grilla de verano con ferias de productores, cultura y senderos en Lago Fagnano #Tolhuin",
+      "bajada": "El corazón de la isla suma actividades gratuitas, circuitos guiados y controles preventivos para recibir visitantes durante enero y febrero.",
+      "categoria": "turismo",
+      "ambito": "provincial",
+      "ciudad": "tolhuin",
+      "fuente": "El Tolhuinense",
       "autor": "Valentina Quiroga",
-      "fecha": "2026-12-27",
-      "lectura": "3 min",
-      "destacada": false,
-      "masLeida": false,
-      "temaVisual": "emerald-forest",
-      "etiquetas": ["Cultura", "Agenda", "Verano"],
+      "fecha": "2026-12-30T07:45:00-03:00",
+      "temaVisual": "teal-fagnano",
+      "link": "https://eltolhuinense.com.ar/",
       "contenido": [
-        "Con entrada libre y gratuita, los centros culturales y colectivos artísticos independientes difundieron la programación estival que reunirá proyecciones al aire libre, recitales acústicos y encuentros de lectura.",
-        "La iniciativa incluye además talleres participativos para infancias y espacios dedicados a editoriales independientes y artesanos locales.",
-        "La agenda completa se actualizará semanalmente con horarios, sedes y eventuales reprogramaciones por clima."
+        "El municipio de Tolhuin y prestadores turísticos locales presentaron la agenda estival con ferias artesanales, gastronomía fueguina y caminatas interpretativas alrededor del Lago Fagnano.",
+        "Las autoridades recordaron la importancia de respetar las zonas habilitadas para acampe y consultar el estado de Ruta Nacional 3 antes de viajar."
       ]
     },
     {
-      "id": "calendario-deportivo-torneos-regionales-verano",
-      "titulo": "Deportes: confirman el calendario de torneos regionales y pruebas atléticas de temporada",
-      "bajada": "Clubes y federaciones abrieron las inscripciones para competencias de atletismo, básquet, fútbol formativo y disciplinas náuticas.",
-      "categoria": "Deportes",
-      "autor": "Nicolás Benítez",
-      "fecha": "2026-12-26",
-      "lectura": "3 min",
-      "destacada": false,
-      "masLeida": false,
-      "temaVisual": "ocean-blue",
-      "etiquetas": ["Deportes", "Torneos", "Atletismo"],
+      "id": "ush-candidata-alerta-rafagas",
+      "titulo": "Alerta por ráfagas de 95 km/h y posible corte de ruta preventivo en Paso Garibaldi",
+      "bajada": "Reportes meteorológicos locales advierten intensificación de viento en la zona cordillerana; requiere confirmación editorial antes de emitirse como alerta crítica.",
+      "categoria": "locales",
+      "ambito": "provincial",
+      "ciudad": "ushuaia",
+      "fuente": "Actualidad TDF",
+      "autor": "Mesa de Redacción",
+      "fecha": "2026-12-30T09:40:00-03:00",
+      "temaVisual": "slate-storm",
+      "link": "https://www.actualidadtdf.com.ar/",
       "contenido": [
-        "Las federaciones deportivas locales dieron a conocer las fechas oficiales para las competencias de verano, con especial foco en categorías juveniles y encuentros abiertos a toda la comunidad.",
-        "Entre los eventos más esperados figura la tradicional carrera urbana de 10 kilómetros y el campeonato interclubes de formativas, que convocará a delegaciones de distintas localidades.",
-        "Los organizadores recordaron que la inscripción incluye cobertura médica, puestos de hidratación y cronometraje digital."
+        "Estaciones meteorológicas privadas registran un aumento sostenido de las ráfagas en el cruce cordillerano de Paso Garibaldi sobre Ruta Nacional 3.",
+        "Defensa Civil y Vialidad evalúan el parte oficial para determinar si se disponen restricciones temporales a vehículos de gran porte."
       ]
     },
     {
-      "id": "guia-seguridad-digital-estafas-virtuales",
-      "titulo": "Claves de seguridad digital: cinco hábitos simples para evitar estafas y suplantación de identidad",
-      "bajada": "Especialistas en ciberseguridad recomiendan activar la verificación en dos pasos y desconfiar de enlaces urgentes recibidos por mensajería.",
-      "categoria": "Tecnología",
+      "id": "rg-seguridad-prevencion-estafas",
+      "titulo": "Prevención en seguridad digital: cinco claves para evitar estafas virtuales y suplantación de identidad #Seguridad",
+      "bajada": "La policía provincial y especialistas recomiendan activar doble factor de autenticación y verificar siempre dominios de pago de servicios.",
+      "categoria": "policial",
+      "ambito": "provincial",
+      "ciudad": "rio_grande",
+      "fuente": "Aire Libre FM 96.3",
       "autor": "Federico Salgado",
-      "fecha": "2026-12-26",
-      "lectura": "4 min",
-      "destacada": false,
-      "masLeida": true,
-      "temaVisual": "violet-slate",
-      "etiquetas": ["Ciberseguridad", "Consejos", "Prevención"],
+      "fecha": "2026-12-29T18:10:00-03:00",
+      "temaVisual": "brand-austral",
+      "link": "https://www.airelibre.com.ar/",
       "contenido": [
-        "Ante el incremento de intentos de phishing a través de correos electrónicos, llamadas y aplicaciones de mensajería, expertos en seguridad informática difundieron una guía práctica para proteger cuentas personales y bancarias.",
-        "La primera recomendación es activar la autenticación en dos factores (2FA) en el correo electrónico, redes sociales y billeteras virtuales, además de utilizar contraseñas distintas en cada servicio.",
-        "También aconsejan verificar siempre el dominio exacto de los sitios web antes de ingresar credenciales y nunca compartir códigos de verificación recibidos por SMS o WhatsApp."
+        "Ante el aumento de intentos de phishing que suplantan boletas de energía y servicios públicos, se difundió una guía práctica de prevención para vecinos de toda la provincia.",
+        "Nunca se deben compartir códigos de verificación recibidos por SMS o WhatsApp ni ingresar claves bancarias desde enlaces enviados por desconocidos."
+      ]
+    },
+    {
+      "id": "ush-puerto-temporada-cruceros",
+      "titulo": "Puerto de Ushuaia supera las 200 recaladas en la temporada de cruceros antárticos #Ushuaia #Turismo",
+      "bajada": "El movimiento marítimo impulsa la ocupación hotelera, el comercio céntrico y la actividad de agencias locales en el Canal Beagle.",
+      "categoria": "turismo",
+      "ambito": "provincial",
+      "ciudad": "ushuaia",
+      "fuente": "El Diario del Fin del Mundo",
+      "autor": "Sofía Pereyra",
+      "fecha": "2026-12-29T15:30:00-03:00",
+      "temaVisual": "glacier-blue",
+      "link": "https://www.eldiariodelfindelmundo.com/",
+      "contenido": [
+        "La Dirección Provincial de Puertos informó un balance positivo de la primera mitad de la temporada antártica, con alta ocupación de muelles y logística abastecida desde Ushuaia.",
+        "El flujo turístico mantiene niveles superiores al 75% de ocupación en alojamientos habilitados."
+      ]
+    },
+    {
+      "id": "tol-agua-mantenimiento-barrios",
+      "titulo": "Mantenimiento programado en red de agua y calles en barrios altos de Tolhuin",
+      "bajada": "Cuadrillas técnicas realizarán tareas de regulación de presión entre las 14 y las 17 hs; solicitan uso racional del recurso.",
+      "categoria": "locales",
+      "ambito": "provincial",
+      "ciudad": "tolhuin",
+      "fuente": "Alfa y Omega Noticias",
+      "autor": "Redacción Alfa y Omega",
+      "fecha": "2026-12-29T12:15:00-03:00",
+      "temaVisual": "teal-fagnano",
+      "link": "https://wiki-app-tech.github.io/alfa-y-omega-noticias/",
+      "contenido": [
+        "Personal operativo llevará adelante maniobras de mantenimiento preventivo en válvulas troncales de barrios altos de Tolhuin.",
+        "El servicio se normalizará progresivamente al finalizar la tarde."
+      ]
+    },
+    {
+      "id": "rg-paritarias-gremios-mesa",
+      "titulo": "Gremios y sector público retoman la mesa técnica salarial y laboral en Tierra del Fuego",
+      "bajada": "Los representantes sindicales analizarán cláusulas de actualización y condiciones de trabajo para el primer semestre.",
+      "categoria": "gremiales",
+      "ambito": "provincial",
+      "ciudad": "rio_grande",
+      "fuente": "Gremiales del Sur",
+      "autor": "Redacción Gremial",
+      "fecha": "2026-12-29T10:05:00-03:00",
+      "temaVisual": "brand-austral",
+      "link": "https://www.gremialesdelsur.com.ar/",
+      "contenido": [
+        "Delegados gremiales de Río Grande y Ushuaia mantuvieron reuniones preparatorias para consensuar agenda salarial y laboral con el Ejecutivo provincial."
+      ]
+    },
+    {
+      "id": "nac-agenda-federal-inversion",
+      "titulo": "Agenda nacional: provincias patagónicas coordinan prioridades de infraestructura energética y transporte",
+      "bajada": "Gobernadores y equipos técnicos revisan partidas destinadas a corredores viales, puertos y conectividad austral.",
+      "categoria": "nacionales",
+      "ambito": "nacional",
+      "ciudad": "all",
+      "fuente": "Infobae",
+      "autor": "Redacción Nacional",
+      "fecha": "2026-12-30T08:05:00-03:00",
+      "temaVisual": "slate-storm",
+      "link": "https://www.infobae.com/",
+      "contenido": [
+        "Representantes de las provincias patagónicas mantuvieron una reunión de trabajo orientada a priorizar obras de transporte, energía y telecomunicaciones de alcance federal."
+      ]
+    },
+    {
+      "id": "nac-economia-inflacion-consumo",
+      "titulo": "Economía nacional: proyecciones de consumo, dólar y actividad industrial para el primer trimestre",
+      "bajada": "Consultoras privadas publicaron el relevamiento de expectativas de mercado con foco en comercio exterior y crédito pyme.",
+      "categoria": "economia",
+      "ambito": "nacional",
+      "ciudad": "all",
+      "fuente": "El Cronista",
+      "autor": "Redacción Economía",
+      "fecha": "2026-12-29T19:45:00-03:00",
+      "temaVisual": "brand-austral",
+      "link": "https://www.cronista.com/",
+      "contenido": [
+        "El informe mensual analiza la evolución del tipo de cambio, tasas de financiamiento y dinámica de exportaciones regionales."
+      ]
+    },
+    {
+      "id": "nac-deportes-torneo-verano",
+      "titulo": "Deportes: confirman el fixture de pretemporada y el calendario federal de competencias juveniles",
+      "bajada": "Clubes y federaciones nacionales difundieron fechas de torneos de verano en fútbol, básquet y atletismo.",
+      "categoria": "deportes",
+      "ambito": "nacional",
+      "ciudad": "all",
+      "fuente": "Olé",
+      "autor": "Redacción Deportes",
+      "fecha": "2026-12-29T17:10:00-03:00",
+      "temaVisual": "glacier-blue",
+      "link": "https://www.ole.com.ar/",
+      "contenido": [
+        "Las distintas ligas nacionales confirmaron el calendario de competencias oficiales que abrirá el nuevo año deportivo."
+      ]
+    },
+    {
+      "id": "int-tecnologia-ia-educacion",
+      "titulo": "Tecnología: crecen los programas abiertos de alfabetización digital e inteligencia artificial en escuelas",
+      "bajada": "Especialistas destacan la verificación periodística de fuentes y el pensamiento crítico como pilares de la educación digital.",
+      "categoria": "tecnologia",
+      "ambito": "internacional",
+      "ciudad": "all",
+      "fuente": "Xataka",
+      "autor": "Redacción Tecnología",
+      "fecha": "2026-12-29T14:20:00-03:00",
+      "temaVisual": "teal-fagnano",
+      "link": "https://www.xataka.com/",
+      "contenido": [
+        "Redes educativas internacionales promueven guías prácticas para integrar herramientas de inteligencia artificial con criterios éticos y de verificación."
+      ]
+    },
+    {
+      "id": "int-bbc-antartida-ciencia",
+      "titulo": "Ciencia austral: nuevas campañas oceánicas monitorean corrientes del Atlántico Sur y la península Antártica",
+      "bajada": "Equipos científicos internacionales parten desde puertos del extremo sur con sensores climáticos de alta precisión.",
+      "categoria": "internacionales",
+      "ambito": "internacional",
+      "ciudad": "all",
+      "fuente": "BBC Mundo",
+      "autor": "Redacción Ciencia",
+      "fecha": "2026-12-29T11:30:00-03:00",
+      "temaVisual": "glacier-blue",
+      "link": "https://www.bbc.com/mundo",
+      "contenido": [
+        "Las campañas oceanográficas de verano evaluarán temperatura superficial del mar, biodiversidad marina y dinámicas glaciares en la región subantártica."
+      ]
+    },
+    {
+      "id": "hist-archivo-invierno-2026",
+      "titulo": "Archivo histórico: balance del Operativo Invierno Seguro en Ruta Nacional 3 y pasos fronterizos",
+      "bajada": "Nota con más de 30 días de antigüedad archivada automáticamente y disponible mediante la búsqueda global histórica.",
+      "categoria": "institucional",
+      "ambito": "provincial",
+      "ciudad": "ushuaia",
+      "fuente": "Alfa y Omega Noticias",
+      "autor": "Archivo Editorial",
+      "fecha": "2026-10-15T10:00:00-03:00",
+      "temaVisual": "brand-austral",
+      "link": "https://wiki-app-tech.github.io/alfa-y-omega-noticias/",
+      "contenido": [
+        "Este informe corresponde al archivo histórico (> 30 días). El sistema lo archiva automáticamente del feed diario, pero permanece consultable desde la búsqueda global (Ctrl+K)."
       ]
     }
   ]

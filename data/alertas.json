@@ -1,0 +1,52 @@
+{
+  "todoNote": "TODO: Conectar con feed CAP oficial del SMN y partes oficiales de Defensa Civil TDF vía proxy CORS o GitHub Actions.",
+  "isMockTodo": true,
+  "syncedAt": "2026-12-30T10:05:00-03:00",
+  "ttlConfigHours": {
+    "wind": 6,
+    "road_cut": null,
+    "road_caution": 12,
+    "weather": 6,
+    "general": 8
+  },
+  "alertas": [
+    {
+      "id": "dc-viento-beagle",
+      "title": "Ráfagas intensas del sector sudoeste en zona costera y Canal Beagle",
+      "description": "Defensa Civil Municipal recomienda asegurar elementos sueltos en balcones y obras. Línea 103 habilitada las 24 hs.",
+      "severity": "warning",
+      "type": "wind",
+      "city": "ushuaia",
+      "issuer": "Defensa Civil Ushuaia",
+      "editorialConfirmed": true,
+      "ttlMode": "hours",
+      "ttlHours": 6,
+      "link": "https://www.smn.gob.ar/alertas"
+    },
+    {
+      "id": "dc-viento-rg",
+      "title": "Vientos regulares a fuertes en zona norte y corredor San Sebastián – Río Grande",
+      "description": "Precaución a vehículos de gran porte, casillas y circulación en accesos descubiertos sobre RN 3.",
+      "severity": "warning",
+      "type": "wind",
+      "city": "rio_grande",
+      "issuer": "Defensa Civil TDF",
+      "editorialConfirmed": true,
+      "ttlMode": "hours",
+      "ttlHours": 6,
+      "link": "https://www.smn.gob.ar/alertas"
+    },
+    {
+      "id": "dc-info-fuego",
+      "title": "Recordatorio preventivo sobre uso responsable del fuego en áreas recreativas de Tolhuin y Ushuaia",
+      "description": "Consultar el índice diario de riesgo de incendios forestales antes de encender fuego en sectores habilitados.",
+      "severity": "info",
+      "type": "general",
+      "city": "all",
+      "issuer": "Defensa Civil TDF",
+      "editorialConfirmed": true,
+      "ttlMode": "hours",
+      "ttlHours": 8
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "syncedAt": "2026-12-30T10:00:00-03:00",
+  "cuentas": [
+    { "id": "alfayomega", "username": "alfayomeganoticias", "nombre": "Alfa y Omega Noticias", "plataforma": "Instagram", "ciudad": "TDF" },
+    { "id": "la_gentetv", "username": "la_gentetv", "nombre": "La Gente TV", "plataforma": "Instagram", "ciudad": "Río Grande" },
+    { "id": "findelmundo", "username": "findelmundo.gob.ar", "nombre": "Turismo Tierra del Fuego", "plataforma": "Instagram", "ciudad": "Ushuaia" },
+    { "id": "justiciatdf", "username": "justiciatdf", "nombre": "Poder Judicial TDF", "plataforma": "Instagram", "ciudad": "TDF" },
+    { "id": "sumemostolhuin", "username": "sumemostolhuin", "nombre": "Sumemos Tolhuin", "plataforma": "Instagram", "ciudad": "Tolhuin" }
+  ],
+  "publicaciones": [
+    {
+      "id": "soc-1",
+      "cuenta": "alfayomeganoticias",
+      "autor": "Alfa y Omega Noticias",
+      "plataforma": "Instagram",
+      "titulo": "Resumen matutino de Ruta Nacional 3, farmacias de turno y clima en Ushuaia, Tolhuin y Río Grande #TDF #Ushuaia",
+      "descripcion": "Ya podés consultar desde el celular la franja de estado fijo con rutas, alertas de Defensa Civil y la farmacia de turno de tu ciudad.",
+      "fecha": "2026-12-30T09:15:00-03:00",
+      "link": "https://wiki-app-tech.github.io/alfa-y-omega-noticias/"
+    },
+    {
+      "id": "soc-2",
+      "cuenta": "findelmundo.gob.ar",
+      "autor": "Turismo Tierra del Fuego",
+      "plataforma": "Instagram",
+      "titulo": "Temporada de cruceros en el Puerto de Ushuaia: agenda semanal de recaladas y senderos habilitados #FinDelMundo",
+      "descripcion": "Recomendaciones para visitantes y residentes sobre el registro de senderistas y condiciones climáticas en Laguna Esmeralda y Glaciar Martial.",
+      "fecha": "2026-12-30T08:40:00-03:00",
+      "link": "https://findelmundo.tur.ar/"
+    },
+    {
+      "id": "soc-3",
+      "cuenta": "la_gentetv",
+      "autor": "La Gente TV",
+      "plataforma": "Instagram",
+      "titulo": "Operativo de obras viales y mantenimiento de calles en barrios de Río Grande #RioGrande #Obras",
+      "descripcion": "Equipos municipales avanzan con bacheo, señalización horizontal y renovación de luminarias LED en accesos principales.",
+      "fecha": "2026-12-29T19:20:00-03:00",
+      "link": "https://instagram.com/la_gentetv"
+    },
+    {
+      "id": "soc-4",
+      "cuenta": "justiciatdf",
+      "autor": "Poder Judicial TDF",
+      "plataforma": "Instagram",
+      "titulo": "Cronograma de atención en feria y canales digitales de consulta ciudadana #JusticiaTDF",
+      "descripcion": "Se habilitaron guardias mínimas y mesas de entradas virtuales para trámites urgentes en ambos distritos judiciales.",
+      "fecha": "2026-12-29T16:10:00-03:00",
+      "link": "https://www.justierradelfuego.gov.ar/"
+    },
+    {
+      "id": "soc-5",
+      "cuenta": "sumemostolhuin",
+      "autor": "Sumemos Tolhuin",
+      "plataforma": "Instagram",
+      "titulo": "Agenda cultural y ferias de productores locales en la cabecera del Lago Fagnano #Tolhuin",
+      "descripcion": "Este fin de semana habrá feria artesanal, gastronomía regional y actividades abiertas para familias y viajeros.",
+      "fecha": "2026-12-29T13:30:00-03:00",
+      "link": "https://instagram.com/sumemostolhuin"
+    }
+  ]
+}

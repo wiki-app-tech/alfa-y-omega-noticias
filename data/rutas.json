@@ -1,0 +1,77 @@
+{
+  "todoNote": "TODO: Conectar con API o feed oficial en vivo de Vialidad Nacional (Distrito 24 TDF) y Dirección Provincial de Vialidad TDF.",
+  "isMockTodo": true,
+  "syncedAt": "2026-12-30T10:00:00-03:00",
+  "segments": [
+    {
+      "id": "rn3-ush-tol",
+      "corridor": "rn3",
+      "routeName": "Ruta Nacional 3",
+      "segment": "Ushuaia – Tolhuin (Paso Garibaldi)",
+      "status": "Transitable con precaución",
+      "details": "Calzada húmeda en zona alta de montaña y ráfagas laterales en mirador Paso Garibaldi. Luces bajas encendidas y respetar velocidades máximas.",
+      "severity": "warning",
+      "cities": ["ushuaia", "tolhuin"],
+      "issuer": "Vialidad Nacional",
+      "ttlMode": "hours",
+      "ttlHours": 12,
+      "officialUrl": "https://www.argentina.gob.ar/transporte/vialidad-nacional/estado-de-rutas"
+    },
+    {
+      "id": "rn3-tol-rg",
+      "corridor": "rn3",
+      "routeName": "Ruta Nacional 3",
+      "segment": "Tolhuin – Río Grande",
+      "status": "Transitable con precaución",
+      "details": "Tránsito fluido con controles preventivos en puestos policiales y vientos regulares del sector oeste en zonas descampadas.",
+      "severity": "warning",
+      "cities": ["tolhuin", "rio_grande"],
+      "issuer": "Vialidad Nacional",
+      "ttlMode": "hours",
+      "ttlHours": 12,
+      "officialUrl": "https://www.argentina.gob.ar/transporte/vialidad-nacional/estado-de-rutas"
+    },
+    {
+      "id": "rn3-rg-ss",
+      "corridor": "rn3",
+      "routeName": "Ruta Nacional 3",
+      "segment": "Río Grande – San Sebastián",
+      "status": "Transitable",
+      "details": "Calzada seca y visibilidad normal. Precaución a vehículos de gran porte por ráfagas laterales.",
+      "severity": "ok",
+      "cities": ["rio_grande"],
+      "issuer": "Vialidad Nacional",
+      "ttlMode": "hours",
+      "ttlHours": 12,
+      "officialUrl": "https://www.argentina.gob.ar/transporte/vialidad-nacional/estado-de-rutas"
+    },
+    {
+      "id": "prov-ruta-j",
+      "corridor": "provincial",
+      "routeName": "Red Provincial TDF",
+      "segment": "Ruta Complementaria J (Canal Beagle)",
+      "status": "Transitable con precaución",
+      "details": "Calzada de ripio suelto con sectores de barro y pozos en curva de acceso a Puerto Almanza.",
+      "severity": "warning",
+      "cities": ["ushuaia"],
+      "issuer": "Vialidad Provincial",
+      "ttlMode": "hours",
+      "ttlHours": 12,
+      "officialUrl": "https://dpv.tierradelfuego.gob.ar/"
+    },
+    {
+      "id": "prov-ruta-a",
+      "corridor": "provincial",
+      "routeName": "Red Provincial TDF",
+      "segment": "Ruta Complementaria A (Cabo San Pablo)",
+      "status": "Transitable",
+      "details": "Calzada de ripio consolidado, despejado en toda su traza.",
+      "severity": "ok",
+      "cities": ["tolhuin", "rio_grande"],
+      "issuer": "Vialidad Provincial",
+      "ttlMode": "hours",
+      "ttlHours": 12,
+      "officialUrl": "https://dpv.tierradelfuego.gob.ar/"
+    }
+  ]
+}

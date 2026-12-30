@@ -1,0 +1,26 @@
+{
+  "fuentes": [
+    { "id": "ao-redaccion", "nombre": "Alfa y Omega Noticias", "ciudad": "Ushuaia", "ambito": "provincial", "categoria": "locales", "tipo": "Portal", "url": "https://wiki-app-tech.github.io/alfa-y-omega-noticias/" },
+    { "id": "el-diario-fdm", "nombre": "El Diario del Fin del Mundo", "ciudad": "Ushuaia", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.eldiariodelfindelmundo.com/" },
+    { "id": "ushuaia-noticias", "nombre": "Ushuaia Noticias", "ciudad": "Ushuaia", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.ushuaianoticias.com/" },
+    { "id": "radio-nacional-ush", "nombre": "Radio Nacional Ushuaia", "ciudad": "Ushuaia", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.radionacional.com.ar/category/ushuaia/" },
+    { "id": "aire-libre", "nombre": "Aire Libre FM 96.3", "ciudad": "Río Grande", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.airelibre.com.ar/" },
+    { "id": "el-sureno", "nombre": "El Sureño", "ciudad": "Río Grande", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.surenio.com.ar/" },
+    { "id": "municipio-rg", "nombre": "Municipio de Río Grande", "ciudad": "Río Grande", "ambito": "provincial", "categoria": "institucional", "tipo": "Oficial", "url": "https://riogrande.gob.ar/" },
+    { "id": "gremiales-sur", "nombre": "Gremiales del Sur", "ciudad": "Río Grande", "ambito": "provincial", "categoria": "gremiales", "tipo": "RSS", "url": "https://www.gremialesdelsur.com.ar/" },
+    { "id": "el-tolhuinense", "nombre": "El Tolhuinense", "ciudad": "Tolhuin", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://eltolhuinense.com.ar/" },
+    { "id": "infofueguina", "nombre": "Infofueguina", "ciudad": "Provincial TDF", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.infofueguina.com/" },
+    { "id": "actualidad-tdf", "nombre": "Actualidad TDF", "ciudad": "Provincial TDF", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.actualidadtdf.com.ar/" },
+    { "id": "tiempo-fueguino", "nombre": "Tiempo Fueguino", "ciudad": "Provincial TDF", "ambito": "provincial", "categoria": "locales", "tipo": "RSS", "url": "https://www.tiempofueguino.com/" },
+    { "id": "legislatura-tdf", "nombre": "Legislatura TDF", "ciudad": "Provincial TDF", "ambito": "provincial", "categoria": "institucional", "tipo": "Oficial", "url": "https://www.legistdf.gob.ar/" },
+    { "id": "vialidad-nacional", "nombre": "Vialidad Nacional (Distrito 24)", "ciudad": "Provincial TDF", "ambito": "provincial", "categoria": "institucional", "tipo": "Oficial", "url": "https://www.argentina.gob.ar/transporte/vialidad-nacional/estado-de-rutas" },
+    { "id": "vialidad-provincial", "nombre": "Vialidad Provincial TDF", "ciudad": "Provincial TDF", "ambito": "provincial", "categoria": "institucional", "tipo": "Oficial", "url": "https://dpv.tierradelfuego.gob.ar/" },
+    { "id": "smn", "nombre": "Servicio Meteorológico Nacional", "ciudad": "Nacional", "ambito": "nacional", "categoria": "institucional", "tipo": "Oficial", "url": "https://www.smn.gob.ar/alertas" },
+    { "id": "infobae", "nombre": "Infobae", "ciudad": "Nacional", "ambito": "nacional", "categoria": "nacionales", "tipo": "RSS", "url": "https://www.infobae.com/" },
+    { "id": "la-nacion", "nombre": "La Nación", "ciudad": "Nacional", "ambito": "nacional", "categoria": "economia", "tipo": "RSS", "url": "https://www.lanacion.com.ar/" },
+    { "id": "el-cronista", "nombre": "El Cronista", "ciudad": "Nacional", "ambito": "nacional", "categoria": "economia", "tipo": "RSS", "url": "https://www.cronista.com/" },
+    { "id": "ole", "nombre": "Olé", "ciudad": "Nacional", "ambito": "nacional", "categoria": "deportes", "tipo": "RSS", "url": "https://www.ole.com.ar/" },
+    { "id": "xataka", "nombre": "Xataka", "ciudad": "Internacional", "ambito": "internacional", "categoria": "tecnologia", "tipo": "RSS", "url": "https://www.xataka.com/" },
+    { "id": "bbc-mundo", "nombre": "BBC Mundo", "ciudad": "Internacional", "ambito": "internacional", "categoria": "internacionales", "tipo": "RSS", "url": "https://www.bbc.com/mundo" }
+  ]
+}

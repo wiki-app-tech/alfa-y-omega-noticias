@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Alfa y Omega Noticias">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f2342" />
-      <stop offset="100%" stop-color="#1b3a6b" />
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f3c969" />
-      <stop offset="100%" stop-color="#d49b35" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)" />
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.7" />
-  <text x="32" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" fill="url(#gold)" letter-spacing="1">ΑΩ</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" role="img" aria-label="Alfa y Omega Noticias">
+  <rect width="32" height="32" rx="7" fill="#1B4965" />
+  <!-- Señal de alerta monolineal 1.5px -->
+  <path d="M9.5 7.5C7.8 9.2 7.8 12 9.5 13.7" stroke="#5FA8D3" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M6.8 5.2C3.8 8.2 3.8 13 6.8 16" stroke="#5FA8D3" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+  <path d="M22.5 7.5C24.2 9.2 24.2 12 22.5 13.7" stroke="#5FA8D3" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M25.2 5.2C28.2 8.2 28.2 13 25.2 16" stroke="#5FA8D3" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+  <!-- Faro / Brújula austral monolineal 1.5px -->
+  <circle cx="16" cy="10.5" r="2.2" stroke="#FAFAF8" stroke-width="1.5" />
+  <path d="M13.5 13L11.5 25.5H20.5L18.5 13" stroke="#FAFAF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M12.5 18.5H19.5" stroke="#FAFAF8" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M9 25.5H23" stroke="#FAFAF8" stroke-width="1.5" stroke-linecap="round" />
 </svg>

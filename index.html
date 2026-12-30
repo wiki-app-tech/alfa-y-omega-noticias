@@ -1,207 +1,233 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light" data-font-scale="normal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alfa y Omega Noticias — Portal Digital</title>
-  <meta name="description" content="Alfa y Omega Noticias: portal de acceso rápido a noticias locales, nacionales, economía, tecnología, cultura y deportes." />
-  <meta property="og:title" content="Alfa y Omega Noticias" />
-  <meta property="og:description" content="Información clara, actual y verificada de principio a fin." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0f2342" />
+  <title>Alfa y Omega Noticias — Información al día</title>
+  <meta name="description" content="Alfa y Omega Noticias: portal de información al día de Tierra del Fuego con estado unificado de Ruta 3, alertas de Defensa Civil, farmacias de turno, clima y noticias locales." />
+  <meta name="theme-color" content="#1B4965" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('ao_tdf_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      var savedFont = localStorage.getItem('ao_tdf_font_scale');
+      if (savedFont === 'compact' || savedFont === 'normal' || savedFont === 'large' || savedFont === 'xlarge') {
+        document.documentElement.setAttribute('data-font-scale', savedFont);
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-  <!-- Barra superior de utilidad -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="fecha-actual" class="topbar-date">Cargando fecha...</span>
-        <span class="topbar-sep" aria-hidden="true">•</span>
-        <span id="edicion-sitio">Edición Digital</span>
-      </div>
-      <div class="topbar-actions">
-        <button id="btn-guardadas-top" class="topbar-btn" type="button" aria-label="Ver noticias guardadas">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span>Guardadas</span>
-          <span id="contador-guardadas" class="badge-count">0</span>
-        </button>
-        <button id="btn-tema" class="topbar-btn" type="button" aria-label="Cambiar tema claro u oscuro">
-          <svg id="icono-tema" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span id="texto-tema">Modo oscuro</span>
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- CABECERA FIJA + FRANJA STICKY 3 INDICADORES + CHIPS PERSISTENTES -->
+  <div class="sticky-chrome">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" id="brand-home" class="brand" aria-label="Alfa y Omega Noticias - Inicio">
+          <img src="./assets/favicon.svg" alt="" width="34" height="34" class="brand-logo" />
+          <div class="brand-titles">
+            <h1 class="brand-name">Alfa y Omega <span>Noticias</span></h1>
+            <span class="brand-sub">Información al día · Tierra del Fuego</span>
+          </div>
+        </a>
 
-  <!-- Cabecera editorial -->
-  <header class="site-header">
-    <div class="container header-main">
-      <a href="#inicio" id="logo-inicio" class="brand" aria-label="Alfa y Omega Noticias - Inicio">
-        <span class="brand-emblem" aria-hidden="true">ΑΩ</span>
-        <span class="brand-text">
-          <span class="brand-title">Alfa y Omega <em>Noticias</em></span>
-          <span id="lema-sitio" class="brand-tagline">Información clara, actual y verificada de principio a fin</span>
-        </span>
-      </a>
+        <div class="header-actions">
+          <button id="btn-global-search" class="tool-btn" type="button" title="Búsqueda global en todo el histórico (Ctrl+K)">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Buscar</span>
+          </button>
 
-      <div class="header-controls">
-        <form class="search-box" role="search" onsubmit="return false;">
-          <label for="buscador" class="sr-only">Buscar noticias</label>
-          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="buscador" type="search" placeholder="Buscar noticias, temas o autores..." autocomplete="off" />
-          <button id="btn-limpiar-busqueda" class="search-clear" type="button" aria-label="Limpiar búsqueda" hidden>&times;</button>
+          <button id="btn-nav-saved" class="tool-btn" type="button" title="Notas guardadas para leer más tarde">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>Guardadas</span>
+            <span id="saved-counter" class="count-badge tabular-nums">0</span>
+          </button>
+
+          <button id="btn-nav-directory" class="tool-btn" type="button" title="Directorio navegable de fuentes">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Fuentes</span>
+          </button>
+
+          <button id="btn-font-scale" class="tool-btn tabular-nums" type="button" title="Ajustar tamaño de fuente global">
+            <span id="font-scale-label">A</span>
+          </button>
+
+          <button id="btn-theme-toggle" class="tool-btn" type="button" title="Cambiar modo claro u oscuro" aria-label="Cambiar modo claro u oscuro">
+            <svg id="icon-theme" class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- FASE 1 #2 y #4: FRANJA STICKY CON 3 INDICADORES + FILTRO POR CIUDAD CON GPS -->
+    <section class="status-strip" aria-label="Estado en vivo de rutas, Defensa Civil y farmacia de turno">
+      <div class="container">
+        <div class="status-top-row">
+          <div class="city-selector" id="city-selector" role="group" aria-label="Filtro por ciudad">
+            <button id="btn-geolocate" class="city-btn geo" type="button" title="Detectar mi ciudad por geolocalización">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span id="geo-label">Detectar</span>
+            </button>
+            <button class="city-btn active" type="button" data-city="all">Toda TDF</button>
+            <button class="city-btn" type="button" data-city="ushuaia">Ushuaia</button>
+            <button class="city-btn" type="button" data-city="rio_grande">Río Grande</button>
+            <button class="city-btn" type="button" data-city="tolhuin">Tolhuin</button>
+          </div>
+
+          <span class="sync-meta tabular-nums">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="status-sync-time">Sincronizando...</span>
+          </span>
+        </div>
+
+        <div class="indicators-grid">
+          <!-- Indicador 1: Estado de ruta -->
+          <button id="ind-road" class="indicator-slot" type="button">
+            <svg class="icon" id="ind-road-icon" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+            <span class="indicator-text">
+              <span class="indicator-label" id="ind-road-label">Estado de ruta</span>
+              <span class="indicator-value" id="ind-road-value">Consultando RN 3...</span>
+            </span>
+          </button>
+
+          <!-- Indicador 2: Defensa Civil (Crítica / Chip Precaución ámbar / Sin alertas) -->
+          <button id="ind-alert" class="indicator-slot" type="button" aria-expanded="false">
+            <svg class="icon" id="ind-alert-icon" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span class="indicator-text">
+              <span class="indicator-label" id="ind-alert-label">Defensa Civil</span>
+              <span class="indicator-value" id="ind-alert-value">Sin alertas</span>
+            </span>
+          </button>
+
+          <!-- Indicador 3: Farmacia de turno (con estado de error claro y reintento) -->
+          <div id="ind-pharmacy-wrap" style="display:flex;min-width:0;">
+            <button id="ind-pharmacy" class="indicator-slot" type="button" aria-expanded="false">
+              <svg class="icon tone-info" viewBox="0 0 24 24"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+              <span class="indicator-text">
+                <span class="indicator-label" id="ind-pharmacy-label">Farmacia de turno</span>
+                <span class="indicator-value" id="ind-pharmacy-value">Consultando turno...</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div id="status-drawer" class="status-drawer" hidden></div>
+      </div>
+    </section>
+
+    <!-- FASE 2 #3 y FASE 4 #1: CHIPS PERSISTENTES DE CATEGORÍAS + CARPETAS PERSONALIZADAS -->
+    <nav id="chips-nav" class="chips-bar" aria-label="Categorías y carpetas personalizadas">
+      <div class="container">
+        <div id="chips-container" class="chips-scroll"></div>
+        <form id="folder-form" class="folder-form" hidden>
+          <input id="folder-name-input" class="input-field" type="text" required placeholder="Nombre carpeta (ej. Mi barrio)" />
+          <input id="folder-kw-input" class="input-field" type="text" placeholder="Palabras clave opcionales (ej. agua, calle, luz)" style="flex:1;min-width:190px;" />
+          <button class="tool-btn primary" type="submit">Crear carpeta</button>
+          <button id="btn-delete-active-folder" class="tool-btn tone-critical" type="button" hidden>Eliminar activa</button>
         </form>
-        <button id="btn-menu-movil" class="menu-toggle" type="button" aria-label="Abrir menú de secciones" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Navegación de secciones -->
-    <nav id="nav-categorias" class="cat-nav" aria-label="Secciones de noticias">
-      <div class="container cat-nav-inner" id="lista-categorias">
-        <!-- Generado dinámicamente -->
       </div>
     </nav>
-  </header>
+  </div>
 
-  <!-- Cinta de último momento -->
-  <section class="ticker-bar" aria-label="Último momento">
-    <div class="container ticker-inner">
-      <span class="ticker-label">Último momento</span>
-      <div class="ticker-viewport">
-        <p id="ticker-texto" class="ticker-text">Cargando titulares...</p>
-      </div>
-      <div class="ticker-controls">
-        <button id="ticker-prev" class="ticker-btn" type="button" aria-label="Titular anterior">&#8249;</button>
-        <button id="ticker-next" class="ticker-btn" type="button" aria-label="Titular siguiente">&#8250;</button>
-      </div>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido-principal" class="container main-layout">
+    <!-- VISTA INICIO -->
+    <div id="view-home" style="display:flex;flex-direction:column;gap:1.25rem;">
+      <!-- 1. Banner rojo NO DESCARTABLE de alertas críticas confirmadas -->
+      <section id="critical-alerts-banner" aria-label="Alertas críticas vigentes" hidden></section>
+
+      <!-- 2. Resumen automático diario (Fase 3 #4) -->
+      <section id="daily-summary-section" class="panel" aria-label="Resumen automático del día"></section>
+
+      <!-- 3. Centro de Automatizaciones: Push por ciudad + Confirmación editorial + Fuentes oficiales (Fase 3 #1, #3, #5) -->
+      <section id="automation-center-section" aria-label="Automatizaciones y fuentes oficiales"></section>
+
+      <!-- 4. Módulo único de Estado de Rutas TDF (Fase 1 #1) -->
+      <section id="estado-rutas-tdf" class="panel" aria-label="Estado unificado de rutas de Tierra del Fuego"></section>
+
+      <!-- 5. Alertas informativas (Nivel 3, verde azulado, sin badge) + Registro de archivado -->
+      <section id="info-alerts-section" aria-label="Avisos informativos" hidden></section>
+      <div id="archive-notice-wrap" hidden></div>
+
+      <!-- 6. Feed en 3 niveles visuales (Destacada por franja · Local TDF por ciudad · Otras noticias colapsada) -->
+      <section id="tier-1-featured" aria-label="Noticia destacada"></section>
+      <section id="tier-2-local" aria-label="Noticias locales agrupadas por ciudad"></section>
+      <section id="tier-3-other" class="panel" aria-label="Otras noticias nacionales e internacionales"></section>
+
+      <!-- 7. Tabla paginada de Últimas noticias con filtro visible por categoría (Fase 2 #6) -->
+      <section id="latest-paginated-section" class="panel" aria-label="Últimas noticias"></section>
+
+      <!-- 8. Módulo único de Redes Sociales con pestañas por cuenta, sin autoplay (Fase 2 #5) -->
+      <section id="social-tabs-section" class="panel" aria-label="Redes sociales fueguinas"></section>
+
+      <!-- 9. Alta de Newsletter con frecuencia configurable (Fase 4 #5) -->
+      <section id="newsletter-section" class="panel" aria-label="Newsletter Alfa y Omega Noticias"></section>
     </div>
-  </section>
 
-  <!-- Contenido principal -->
-  <main id="contenido-principal" class="container main-content">
-    <!-- Accesos rápidos -->
-    <section class="quick-access" aria-label="Acceso rápido">
-      <div id="grid-accesos" class="quick-grid">
-        <!-- Generado dinámicamente -->
-      </div>
-    </section>
+    <!-- VISTA GUARDADAS / LEER MÁS TARDE (Fase 4 #3) -->
+    <section id="view-saved" hidden></section>
 
-    <!-- Portada: Noticia destacada + Más leídas -->
-    <section id="seccion-portada" class="hero-layout" aria-label="Portada principal">
-      <div id="hero-destacada" class="hero-featured">
-        <!-- Generado dinámicamente -->
-      </div>
-
-      <aside class="sidebar-panel" aria-label="Lo más leído">
-        <div class="section-heading compact">
-          <h2>Lo más leído</h2>
-          <span class="heading-rule"></span>
-        </div>
-        <ol id="lista-mas-leidas" class="trending-list">
-          <!-- Generado dinámicamente -->
-        </ol>
-      </aside>
-    </section>
-
-    <!-- Listado de noticias -->
-    <section class="news-section" aria-label="Noticias recientes">
-      <div class="section-header-bar">
-        <div class="section-heading">
-          <h2 id="titulo-seccion">Todas las noticias</h2>
-          <span id="contador-resultados" class="results-pill">0 artículos</span>
-        </div>
-        <div class="section-filters">
-          <button id="btn-reset-filtros" class="btn-ghost" type="button" hidden>Ver todas</button>
-        </div>
-      </div>
-
-      <div id="grid-noticias" class="news-grid">
-        <!-- Generado dinámicamente -->
-      </div>
-
-      <div id="estado-vacio" class="empty-state" hidden>
-        <div class="empty-icon" aria-hidden="true">ΑΩ</div>
-        <h3>No encontramos noticias con ese filtro</h3>
-        <p>Probá con otra palabra clave o volvé a explorar todas las secciones disponibles.</p>
-        <button id="btn-vaciar-filtros" class="btn-primary" type="button">Mostrar todas las noticias</button>
-      </div>
-    </section>
-
-    <!-- Bloque de suscripción / contacto editorial -->
-    <section id="contacto" class="cta-banner" aria-label="Contacto y actualizaciones">
-      <div class="cta-content">
-        <span class="cta-eyebrow">Redacción Alfa y Omega</span>
-        <h2>¿Tenés una noticia, comunicado o sugerencia?</h2>
-        <p>Recibimos información comunitaria, gacetillas y consultas para nuestra edición digital. También podés mantener este sitio actualizado directamente desde GitHub.</p>
-      </div>
-      <div class="cta-actions">
-        <a id="enlace-correo" href="mailto:redaccion@alfayomeganoticias.com" class="btn-primary">Escribir a la Redacción</a>
-        <a href="https://github.com/wiki-app-tech/alfa-y-omega-noticias" target="_blank" rel="noopener noreferrer" class="btn-secondary">Ver repositorio en GitHub</a>
-      </div>
-    </section>
+    <!-- VISTA DIRECTORIO DE FUENTES (Fase 4 #6) -->
+    <section id="view-directory" hidden></section>
   </main>
 
-  <!-- Pie de página -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="brand-emblem small" aria-hidden="true">ΑΩ</div>
-        <div>
-          <strong>Alfa y Omega Noticias</strong>
-          <p id="footer-lema">Información clara, actual y verificada de principio a fin.</p>
-        </div>
+      <div>
+        <strong>Alfa y Omega Noticias — Información al día</strong> · Tierra del Fuego, Argentina
       </div>
-      <div class="footer-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#contacto">Contacto</a>
-        <a href="https://github.com/wiki-app-tech/alfa-y-omega-noticias" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <div>
+        <a href="https://github.com/wiki-app-tech/alfa-y-omega-noticias" target="_blank" rel="noopener noreferrer">Repositorio en GitHub</a>
       </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; <span id="anio-actual">2026</span> Alfa y Omega Noticias. Publicado en GitHub Pages.</p>
     </div>
   </footer>
 
-  <!-- Modal de lectura de artículo -->
-  <div id="modal-articulo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+  <!-- MODAL LECTOR DE NOTICIA -->
+  <div id="modal-reader" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
     <div class="modal-card">
-      <div class="modal-topbar">
-        <span id="modal-categoria" class="cat-badge">Sección</span>
-        <div class="modal-topbar-actions">
-          <button id="modal-guardar" class="icon-btn" type="button" aria-label="Guardar artículo">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            <span id="modal-guardar-texto">Guardar</span>
-          </button>
-          <button id="modal-compartir" class="icon-btn" type="button" aria-label="Compartir enlace del artículo">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            <span>Compartir</span>
-          </button>
-          <button id="modal-cerrar" class="close-btn" type="button" aria-label="Cerrar artículo">&times;</button>
+      <div class="modal-head">
+        <span id="reader-meta-top" style="font-size:var(--font-size-12);font-weight:600;color:var(--color-text-secondary);"></span>
+        <div style="display:flex;align-items:center;gap:0.4rem;">
+          <button id="reader-save-btn" class="tool-btn" type="button">Guardar</button>
+          <button id="reader-share-btn" class="tool-btn" type="button">Compartir</button>
+          <button id="reader-close-btn" class="tool-btn" type="button" aria-label="Cerrar">&times;</button>
         </div>
       </div>
-
-      <article class="modal-body">
-        <div id="modal-cover" class="modal-cover"></div>
-        <h1 id="modal-titulo" class="modal-title"></h1>
-        <p id="modal-bajada" class="modal-lead"></p>
-        <div id="modal-meta" class="article-meta"></div>
-        <div id="modal-contenido" class="article-prose"></div>
-        <div id="modal-etiquetas" class="tag-list"></div>
-      </article>
+      <article class="modal-scroll" id="reader-body"></article>
     </div>
   </div>
 
-  <!-- Notificación flotante -->
+  <!-- MODAL BÚSQUEDA GLOBAL HISTÓRICA (Ctrl+K — Fase 4 #2) -->
+  <div id="modal-search" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Búsqueda global histórica" hidden>
+    <div class="modal-card">
+      <div class="modal-head" style="flex-direction:column;align-items:stretch;gap:0.6rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <svg class="icon tone-brand" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search-input" class="input-field" style="flex:1;" type="search" placeholder="Buscar por palabra clave en todo el histórico..." />
+          <button id="global-search-close" class="tool-btn" type="button" aria-label="Cerrar">&times;</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:var(--font-size-12);color:var(--color-text-secondary);">
+          <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;font-weight:600;">
+            <input id="global-search-archived" type="checkbox" checked />
+            <span>Incluir notas archivadas (&gt;30 días)</span>
+          </label>
+          <span id="global-search-count" class="tabular-nums"></span>
+        </div>
+      </div>
+      <div id="global-search-results" class="modal-scroll" style="padding:0;"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="./app.js" defer></script>
