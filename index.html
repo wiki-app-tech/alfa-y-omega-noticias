@@ -129,16 +129,10 @@
       </div>
     </section>
 
-    <!-- FASE 2 #3 y FASE 4 #1: CHIPS PERSISTENTES DE CATEGORÍAS + CARPETAS PERSONALIZADAS -->
-    <nav id="chips-nav" class="chips-bar" aria-label="Categorías y carpetas personalizadas">
+    <!-- FASE 2 #3: CHIPS PERSISTENTES DE CATEGORÍAS -->
+    <nav id="chips-nav" class="chips-bar" aria-label="Categorías de noticias">
       <div class="container">
         <div id="chips-container" class="chips-scroll"></div>
-        <form id="folder-form" class="folder-form" hidden>
-          <input id="folder-name-input" class="input-field" type="text" required placeholder="Nombre carpeta (ej. Mi barrio)" />
-          <input id="folder-kw-input" class="input-field" type="text" placeholder="Palabras clave opcionales (ej. agua, calle, luz)" style="flex:1;min-width:0;" />
-          <button class="tool-btn primary" type="submit">Crear carpeta</button>
-          <button id="btn-delete-active-folder" class="tool-btn tone-critical" type="button" hidden>Eliminar activa</button>
-        </form>
       </div>
     </nav>
   </div>
@@ -172,6 +166,29 @@
           <span class="sidebar-nav-text">Clima y Alertas</span>
           <span id="sidebar-alerts-badge" class="count-badge tabular-nums" hidden>0</span>
         </button>
+
+        <!-- Carpetas personales con submenú (mínimo 3 + permitir agregar nuevas) -->
+        <div class="sidebar-submenu-group">
+          <button id="btn-sidebar-folders-toggle" class="sidebar-nav-btn" type="button" aria-expanded="true" aria-controls="sidebar-folders-submenu">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="sidebar-nav-text">Carpetas</span>
+            <span id="sidebar-folders-count" class="count-badge tabular-nums">3</span>
+            <svg class="icon icon-sm sidebar-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div id="sidebar-folders-submenu" class="sidebar-submenu">
+            <div id="sidebar-folders-list" class="sidebar-submenu-list"></div>
+            <button id="btn-toggle-folder-form" class="sidebar-sub-add" type="button">+ Nueva carpeta</button>
+            <form id="folder-form" class="sidebar-folder-form" hidden>
+              <input id="folder-name-input" class="input-field" type="text" required placeholder="Nombre (ej. Educación)" />
+              <input id="folder-kw-input" class="input-field" type="text" placeholder="Palabras clave (ej. escuelas, clases)" />
+              <div class="sidebar-folder-actions">
+                <button class="tool-btn primary" type="submit" style="flex:1;justify-content:center;">Crear</button>
+                <button id="btn-cancel-folder-form" class="tool-btn" type="button">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
 
         <div class="sidebar-divider"></div>
         <div class="sidebar-group-title">Biblioteca</div>
@@ -222,6 +239,7 @@
 
       <!-- VISTA 2: FEED (NOTICIAS) -->
       <div id="view-feed" class="view-stack" hidden>
+        <div id="active-folder-banner" hidden></div>
         <div id="archive-notice-wrap" hidden></div>
 
         <!-- Feed en 3 niveles visuales (Destacada · Local TDF por ciudad · Otras noticias colapsada) -->

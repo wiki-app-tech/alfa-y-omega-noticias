@@ -75,6 +75,7 @@
     { id: 'deportes', label: 'Deportes' },
   ];
 
+  const MIN_FOLDERS = 3;
   const DEFAULT_FOLDERS = [
     { id: 'f-barrio', name: 'Mi barrio', keywords: ['barrio', 'calle', 'agua', 'luz', 'luminarias', 'obras'], articleIds: [] },
     { id: 'f-trabajo', name: 'Trabajo', keywords: ['empleo', 'paritaria', 'salarial', 'gremios', 'pymes'], articleIds: [] },
@@ -87,6 +88,7 @@
   const state = {
     view: 'dashboard', // dashboard | feed | weather-alerts | saved | directory
     sidebarOpen: false,
+    foldersSubmenuOpen: true,
     city: 'all',
     locationSource: 'default', // auto | manual | default
     category: 'all',
@@ -666,12 +668,49 @@
     return 'dashboard';
   }
 
+  function renderSidebarFolders() {
+    const toggleBtn = document.getElementById('btn-sidebar-folders-toggle');
+    const submenu = document.getElementById('sidebar-folders-submenu');
+    const listEl = document.getElementById('sidebar-folders-list');
+    const countEl = document.getElementById('sidebar-folders-count');
+    if (!toggleBtn || !submenu || !listEl) return;
+
+    toggleBtn.setAttribute('aria-expanded', state.foldersSubmenuOpen ? 'true' : 'false');
+    toggleBtn.classList.toggle('active', Boolean(state.activeFolderId) && state.view === 'feed');
+    submenu.hidden = !state.foldersSubmenuOpen;
+    if (countEl) countEl.textContent = String(state.folders.length);
+
+    const canDelete = state.folders.length > MIN_FOLDERS;
+    listEl.innerHTML = state.folders
+      .map((f) => {
+        const active = state.activeFolderId === f.id && state.view === 'feed';
+        const matchCount = cachedProcessed.active.filter((a) => matchesFolder(f, a)).length;
+        const kwHint = f.keywords.length ? `Palabras clave: ${f.keywords.join(', ')}` : 'Carpeta personalizada';
+        return `
+          <div class="sidebar-sub-item">
+            <button class="sidebar-sub-btn ${active ? 'active' : ''}" type="button" data-folder="${esc(f.id)}" title="${esc(kwHint)}">
+              ${ICONS.folder}
+              <span class="sidebar-nav-text">${esc(f.name)}</span>
+              <span class="count-badge tabular-nums">${matchCount}</span>
+            </button>
+            ${
+              canDelete
+                ? `<button class="sidebar-sub-del" type="button" data-delete-folder="${esc(f.id)}" title="Eliminar carpeta ${esc(f.name)}" aria-label="Eliminar carpeta ${esc(f.name)}">&times;</button>`
+                : ''
+            }
+          </div>`;
+      })
+      .join('');
+  }
+
   function renderSidebarMeta() {
     document.querySelectorAll('#app-sidebar [data-nav]').forEach((btn) => {
-      const isCurrent = btn.dataset.nav === state.view;
+      const isCurrent = btn.dataset.nav === state.view && !(state.view === 'feed' && state.activeFolderId);
       btn.classList.toggle('active', isCurrent);
       btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
     });
+
+    renderSidebarFolders();
 
     const savedSidebar = document.getElementById('sidebar-saved-counter');
     if (savedSidebar) savedSidebar.textContent = String(state.savedIds.size);
@@ -728,6 +767,7 @@
       renderDashboardLocalPreview();
       renderNewsletter();
     } else if (state.view === 'feed') {
+      renderActiveFolderBanner();
       renderArchiveNotice();
       renderThreeTierFeed();
       renderLatestPaginated();
@@ -889,21 +929,46 @@
 
   function renderChipsBar() {
     const wrap = document.getElementById('chips-container');
-    const catHtml = CATEGORIES.map((c) => {
+    wrap.innerHTML = CATEGORIES.map((c) => {
       const active = !state.activeFolderId && state.category === c.id;
       return `<button class="chip ${active ? 'active' : ''}" type="button" data-cat="${c.id}">${ICONS[c.id] || ICONS.all}<span>${esc(c.label)}</span></button>`;
     }).join('');
+  }
 
-    const folderHtml = state.folders
-      .map((f) => {
-        const active = state.activeFolderId === f.id;
-        return `<button class="chip folder ${active ? 'active' : ''}" type="button" data-folder="${esc(f.id)}" title="${f.keywords.length ? `Palabras clave: ${esc(f.keywords.join(', '))}` : 'Carpeta personalizada'}">${ICONS.folder}<span>${esc(f.name)}</span></button>`;
-      })
-      .join('');
-
-    wrap.innerHTML = `${catHtml}<span class="chip-divider"></span>${folderHtml}<button id="btn-toggle-folder-form" class="chip" type="button" style="border-style:dashed;">+ Carpeta</button>`;
-
-    document.getElementById('btn-delete-active-folder').hidden = !state.activeFolderId;
+  function renderActiveFolderBanner() {
+    const banner = document.getElementById('active-folder-banner');
+    if (!banner) return;
+    if (!state.activeFolderId) {
+      banner.hidden = true;
+      banner.innerHTML = '';
+      return;
+    }
+    const folder = state.folders.find((f) => f.id === state.activeFolderId);
+    if (!folder) {
+      banner.hidden = true;
+      return;
+    }
+    const matching = cachedProcessed.active.filter((a) => matchesFolder(folder, a));
+    banner.hidden = false;
+    banner.innerHTML = `
+      <div class="panel" style="padding:0.75rem 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;border-left:4px solid var(--color-accent);">
+        <div style="min-width:0;flex:1 1 200px;">
+          <div style="display:flex;align-items:center;gap:0.4rem;font-size:var(--font-size-14);font-weight:700;color:var(--color-brand);">
+            ${ICONS.folder}
+            <span>Carpeta: ${esc(folder.name)}</span>
+            <span class="count-badge tabular-nums">${matching.length}</span>
+          </div>
+          <div style="font-size:var(--font-size-12);color:var(--color-text-secondary);margin-top:0.15rem;">
+            ${folder.keywords.length ? `Palabras clave: ${esc(folder.keywords.join(', '))}` : 'Carpeta manual (podés sumar notas desde el lector de cada artículo)'}
+            ${matching.length === 0 ? ' · Todavía no hay noticias que coincidan con esta carpeta.' : ''}
+          </div>
+        </div>
+        <button id="btn-clear-active-folder" class="tool-btn" type="button">Ver todo el Feed</button>
+      </div>`;
+    document.getElementById('btn-clear-active-folder')?.addEventListener('click', () => {
+      state.activeFolderId = null;
+      renderAll();
+    });
   }
 
   function renderCriticalBanner() {
@@ -2011,7 +2076,12 @@
       renderStatusDrawer();
     });
 
-    document.getElementById('folder-form').addEventListener('submit', (e) => {
+    document.getElementById('btn-sidebar-folders-toggle')?.addEventListener('click', () => {
+      state.foldersSubmenuOpen = !state.foldersSubmenuOpen;
+      renderSidebarFolders();
+    });
+
+    document.getElementById('folder-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('folder-name-input').value.trim();
       const kwRaw = document.getElementById('folder-kw-input').value;
@@ -2027,16 +2097,15 @@
       document.getElementById('folder-name-input').value = '';
       document.getElementById('folder-kw-input').value = '';
       document.getElementById('folder-form').hidden = true;
+      state.foldersSubmenuOpen = true;
       state.activeFolderId = folder.id;
-      renderAll();
+      showToast(`Carpeta "${name}" creada`);
+      setView('feed');
     });
 
-    document.getElementById('btn-delete-active-folder').addEventListener('click', () => {
-      if (!state.activeFolderId) return;
-      state.folders = state.folders.filter((f) => f.id !== state.activeFolderId);
-      state.activeFolderId = null;
-      localStorage.setItem(KEYS.folders, JSON.stringify(state.folders));
-      renderAll();
+    document.getElementById('btn-cancel-folder-form')?.addEventListener('click', () => {
+      const form = document.getElementById('folder-form');
+      if (form) form.hidden = true;
     });
 
     document.getElementById('reader-close-btn').addEventListener('click', closeReader);
@@ -2063,6 +2132,9 @@
     document.addEventListener('click', (e) => {
       const navBtn = e.target.closest('[data-nav]');
       if (navBtn) {
+        if (navBtn.dataset.nav === 'feed') {
+          state.activeFolderId = null;
+        }
         setView(navBtn.dataset.nav);
         return;
       }
@@ -2078,19 +2150,36 @@
         }
         return;
       }
+      const delFolderBtn = e.target.closest('[data-delete-folder]');
+      if (delFolderBtn) {
+        e.stopPropagation();
+        if (state.folders.length <= MIN_FOLDERS) {
+          showToast(`Debe mantenerse un mínimo de ${MIN_FOLDERS} carpetas`);
+          return;
+        }
+        const fid = delFolderBtn.dataset.deleteFolder;
+        state.folders = state.folders.filter((f) => f.id !== fid);
+        if (state.activeFolderId === fid) state.activeFolderId = null;
+        localStorage.setItem(KEYS.folders, JSON.stringify(state.folders));
+        showToast('Carpeta eliminada');
+        renderAll();
+        return;
+      }
       const folderBtn = e.target.closest('[data-folder]');
       if (folderBtn) {
-        state.activeFolderId = state.activeFolderId === folderBtn.dataset.folder ? null : folderBtn.dataset.folder;
-        if (state.view === 'dashboard' && state.activeFolderId) {
-          setView('feed', { scrollTop: false });
-        } else {
-          renderAll();
-        }
+        const fid = folderBtn.dataset.folder;
+        state.activeFolderId = state.activeFolderId === fid && state.view === 'feed' ? null : fid;
+        setView('feed');
         return;
       }
       if (e.target.closest('#btn-toggle-folder-form')) {
         const form = document.getElementById('folder-form');
-        form.hidden = !form.hidden;
+        if (form) {
+          form.hidden = !form.hidden;
+          if (!form.hidden) {
+            setTimeout(() => document.getElementById('folder-name-input')?.focus(), 30);
+          }
+        }
         return;
       }
       const latestCat = e.target.closest('[data-latest-cat]');
@@ -2125,6 +2214,7 @@
           return { ...f, articleIds: has ? f.articleIds.filter((x) => x !== aid) : [aid, ...f.articleIds] };
         });
         localStorage.setItem(KEYS.folders, JSON.stringify(state.folders));
+        renderAll();
         openReader(aid);
         return;
       }
@@ -2186,7 +2276,16 @@
       if (savedCat) state.category = savedCat;
       state.savedIds = new Set(JSON.parse(localStorage.getItem(KEYS.saved) || '[]'));
       const savedFolders = JSON.parse(localStorage.getItem(KEYS.folders) || 'null');
-      state.folders = Array.isArray(savedFolders) && savedFolders.length ? savedFolders : DEFAULT_FOLDERS;
+      let hydratedFolders = Array.isArray(savedFolders) ? savedFolders.filter((f) => f && f.id && f.name) : [];
+      if (hydratedFolders.length < MIN_FOLDERS) {
+        for (const def of DEFAULT_FOLDERS) {
+          if (hydratedFolders.length >= MIN_FOLDERS) break;
+          if (!hydratedFolders.some((f) => f.id === def.id || f.name.toLowerCase() === def.name.toLowerCase())) {
+            hydratedFolders.push({ ...def, keywords: [...def.keywords], articleIds: [...def.articleIds] });
+          }
+        }
+      }
+      state.folders = hydratedFolders;
       state.editorialDecisions = JSON.parse(localStorage.getItem(KEYS.editorial) || '{}');
       const savedPush = JSON.parse(localStorage.getItem(KEYS.push) || 'null');
       state.pushEnabled = Boolean(savedPush?.enabled);
