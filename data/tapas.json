@@ -1,0 +1,258 @@
+{
+  "nota": "Catálogo de tapas de diarios (Provinciales TDF, Nacionales e Internacionales). Los diarios de Kiosko se resuelven por fecha argentina (UTC-3) con respaldo automático al día anterior. TODO: sumar workflow diario de GitHub Actions si se desea pre-capturar imágenes de tapas WordPress de diarios fueguinos.",
+  "diarios": [
+    {
+      "id": "tiempofueguino",
+      "name": "Tiempo Fueguino",
+      "category": "provinciales",
+      "region": "Río Grande · TDF",
+      "url": "https://www.tiempofueguino.com/portadas/",
+      "mode": "editorial",
+      "tagline": "Edición impresa de Tierra del Fuego"
+    },
+    {
+      "id": "prensa",
+      "name": "Diario Prensa",
+      "category": "provinciales",
+      "region": "Ushuaia · TDF",
+      "url": "https://www.diarioprensa.com.ar/category/en-papel/",
+      "mode": "editorial",
+      "tagline": "Edición en papel de Ushuaia"
+    },
+    {
+      "id": "findelmundo",
+      "name": "El Diario del Fin del Mundo",
+      "category": "provinciales",
+      "region": "Ushuaia · TDF",
+      "url": "https://www.eldiariodelfindelmundo.com/ediciones/",
+      "mode": "editorial",
+      "tagline": "Portada diaria impresa"
+    },
+    {
+      "id": "provincia23",
+      "name": "Provincia 23",
+      "category": "provinciales",
+      "region": "Río Grande · TDF",
+      "url": "https://www.provincia23.com.ar/diario-papel/",
+      "mode": "editorial",
+      "tagline": "Diario papel de Tierra del Fuego"
+    },
+    {
+      "id": "surenio",
+      "name": "El Sureño",
+      "category": "provinciales",
+      "region": "Río Grande · TDF",
+      "url": "https://www.surenio.com.ar/categorias/tapa/",
+      "mode": "editorial",
+      "tagline": "Tapa de la edición diaria"
+    },
+    {
+      "id": "clarin",
+      "name": "Clarín",
+      "category": "nacionales",
+      "region": "Argentina",
+      "url": "https://es.kiosko.net/ar/np/ar_clarin.html",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_clarin"
+    },
+    {
+      "id": "lanacion_ar",
+      "name": "La Nación",
+      "category": "nacionales",
+      "region": "Argentina",
+      "url": "https://es.kiosko.net/ar/np/nacion.html",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "nacion"
+    },
+    {
+      "id": "pagina12",
+      "name": "Página/12",
+      "category": "nacionales",
+      "region": "Argentina",
+      "url": "https://www.pagina12.com.ar/edicion-impresa/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_pagina12"
+    },
+    {
+      "id": "perfil",
+      "name": "Perfil",
+      "category": "nacionales",
+      "region": "Argentina",
+      "url": "https://www.perfil.com/edicion-impresa",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_perfil"
+    },
+    {
+      "id": "cronica",
+      "name": "Crónica",
+      "category": "nacionales",
+      "region": "Argentina",
+      "url": "https://www.cronica.com.ar/tapas/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_cronica"
+    },
+    {
+      "id": "cronista",
+      "name": "El Cronista",
+      "category": "nacionales",
+      "region": "Argentina",
+      "url": "https://es.kiosko.net/ar/np/ar_cronista.html",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_cronista"
+    },
+    {
+      "id": "ambito",
+      "name": "Ámbito Financiero",
+      "category": "nacionales",
+      "region": "Argentina",
+      "url": "https://es.kiosko.net/ar/np/ar_ambito.html",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_ambito"
+    },
+    {
+      "id": "lavoz",
+      "name": "La Voz del Interior",
+      "category": "nacionales",
+      "region": "Córdoba",
+      "url": "https://servicios.lavoz.com.ar/edicion-impresa",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_voz_interior"
+    },
+    {
+      "id": "lacapital_rosario",
+      "name": "La Capital",
+      "category": "nacionales",
+      "region": "Rosario",
+      "url": "https://www.lacapital.com.ar/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_capital_rosario"
+    },
+    {
+      "id": "rionegro",
+      "name": "Diario Río Negro",
+      "category": "nacionales",
+      "region": "Patagonia",
+      "url": "https://www.rionegro.com.ar/edicion-impresa/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_rio_negro"
+    },
+    {
+      "id": "elchubut",
+      "name": "El Chubut",
+      "category": "nacionales",
+      "region": "Patagonia",
+      "url": "https://www.elchubut.com.ar/ediciones-anteriores",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_chubut"
+    },
+    {
+      "id": "lacapital_mdp",
+      "name": "La Capital MdP",
+      "category": "nacionales",
+      "region": "Mar del Plata",
+      "url": "https://www.lacapitalmdp.com/tapa-de-hoy/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "la_capital"
+    },
+    {
+      "id": "eldia",
+      "name": "El Día",
+      "category": "nacionales",
+      "region": "La Plata",
+      "url": "https://www.eldia.com/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_eldia"
+    },
+    {
+      "id": "lagaceta",
+      "name": "La Gaceta",
+      "category": "nacionales",
+      "region": "Tucumán",
+      "url": "https://www.lagaceta.com.ar/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_gaceta"
+    },
+    {
+      "id": "ellitoral",
+      "name": "El Litoral",
+      "category": "nacionales",
+      "region": "Corrientes",
+      "url": "https://www.ellitoral.com.ar/",
+      "mode": "kiosko",
+      "country": "ar",
+      "code": "ar_litoral"
+    },
+    {
+      "id": "elterritorio",
+      "name": "El Territorio",
+      "category": "nacionales",
+      "region": "Misiones",
+      "url": "https://www.elterritorio.com.ar/",
+      "mode": "elterritorio"
+    },
+    {
+      "id": "abc",
+      "name": "ABC",
+      "category": "internacionales",
+      "region": "España",
+      "url": "https://es.kiosko.net/es/np/abc.html",
+      "mode": "kiosko",
+      "country": "es",
+      "code": "abc"
+    },
+    {
+      "id": "wsj",
+      "name": "The Wall Street Journal",
+      "category": "internacionales",
+      "region": "Estados Unidos",
+      "url": "https://es.kiosko.net/us/np/wsj.html",
+      "mode": "kiosko",
+      "country": "us",
+      "code": "wsj"
+    },
+    {
+      "id": "mercurio",
+      "name": "El Mercurio",
+      "category": "internacionales",
+      "region": "Chile",
+      "url": "https://es.kiosko.net/cl/np/cl_mercurio.html",
+      "mode": "kiosko",
+      "country": "cl",
+      "code": "cl_mercurio"
+    },
+    {
+      "id": "elpais_uy",
+      "name": "El País",
+      "category": "internacionales",
+      "region": "Uruguay",
+      "url": "https://es.kiosko.net/uy/np/uy_elpais.html",
+      "mode": "kiosko",
+      "country": "uy",
+      "code": "uy_elpais"
+    },
+    {
+      "id": "nacion_py",
+      "name": "La Nación",
+      "category": "internacionales",
+      "region": "Paraguay",
+      "url": "https://es.kiosko.net/py/np/nacion.html",
+      "mode": "kiosko",
+      "country": "py",
+      "code": "nacion"
+    }
+  ]
+}

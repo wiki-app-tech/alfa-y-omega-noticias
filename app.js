@@ -104,6 +104,8 @@
     socialPage: 1,
     directoryGroupBy: 'city',
     directoryQuery: '',
+    tapasCategory: 'all', // all | provinciales | nacionales | internacionales
+    tapasDayOffset: 0, // 0 = hoy, 1 = ayer, 2 = anteayer
     nowMs: Date.now(),
 
     // Datos cargados
@@ -114,6 +116,7 @@
     weather: { status: 'loading', byCity: {}, syncedAt: null },
     social: { cuentas: [], publicaciones: [] },
     directory: [],
+    tapas: [],
     officialSync: {
       vialidad_nacional: { name: 'Vialidad Nacional (RN 3)', status: 'syncing', lastSuccessAt: null, detail: 'Consultando...' },
       vialidad_provincial: { name: 'Vialidad Provincial TDF', status: 'syncing', lastSuccessAt: null, detail: 'Consultando...' },
@@ -588,6 +591,7 @@
         state.social = { cuentas: d.cuentas || [], publicaciones: d.publicaciones || [] };
       }),
       fetchJsonWithTimeout('./data/fuentes.json').then((d) => { state.directory = d.fuentes || []; }),
+      fetchJsonWithTimeout('./data/tapas.json').then((d) => { state.tapas = d.diarios || []; }),
       loadRoads(),
       loadPharmacies(),
       loadWeatherLive(),
@@ -624,6 +628,7 @@
     dashboard: '#dashboard',
     feed: '#feed',
     'weather-alerts': '#clima-y-alertas',
+    tapas: '#tapas-de-diarios',
     saved: '#guardadas',
     directory: '#fuentes',
   };
@@ -645,7 +650,7 @@
   }
 
   function setView(nextView, { scrollTop = true, updateHash = true } = {}) {
-    const allowed = ['dashboard', 'feed', 'weather-alerts', 'saved', 'directory'];
+    const allowed = ['dashboard', 'feed', 'weather-alerts', 'tapas', 'saved', 'directory'];
     state.view = allowed.includes(nextView) ? nextView : 'dashboard';
     closeSidebar();
     if (updateHash && VIEW_HASH_MAP[state.view]) {
@@ -663,6 +668,7 @@
     const h = (window.location.hash || '').toLowerCase();
     if (h === '#feed' || h === '#noticias') return 'feed';
     if (h === '#clima-y-alertas' || h === '#clima' || h === '#alertas') return 'weather-alerts';
+    if (h === '#tapas-de-diarios' || h === '#tapas') return 'tapas';
     if (h === '#guardadas') return 'saved';
     if (h === '#fuentes') return 'directory';
     return 'dashboard';
@@ -752,6 +758,7 @@
     document.getElementById('view-dashboard').hidden = state.view !== 'dashboard';
     document.getElementById('view-feed').hidden = state.view !== 'feed';
     document.getElementById('view-weather-alerts').hidden = state.view !== 'weather-alerts';
+    document.getElementById('view-tapas').hidden = state.view !== 'tapas';
     document.getElementById('view-saved').hidden = state.view !== 'saved';
     document.getElementById('view-directory').hidden = state.view !== 'directory';
 
@@ -778,6 +785,8 @@
       renderRoadModule();
       renderPharmacyDetailSection();
       renderAutomationCenter();
+    } else if (state.view === 'tapas') {
+      renderTapasView();
     } else if (state.view === 'saved') {
       renderSavedView();
     } else if (state.view === 'directory') {
@@ -1790,6 +1799,192 @@
     });
   }
 
+  function getArgentinaDateParts(offsetDays = 0) {
+    const arMs = Date.now() - 3 * 60 * 60 * 1000 - offsetDays * 24 * 60 * 60 * 1000;
+    const d = new Date(arMs);
+    const YYYY = d.getUTCFullYear();
+    const MM = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const DD = String(d.getUTCDate()).padStart(2, '0');
+    return { YYYY, MM, DD, dow: d.getUTCDay(), formatted: `${DD}/${MM}/${YYYY}` };
+  }
+
+  function buildTapaCoverUrl(item, offsetDays = 0) {
+    if (item.coverUrl) return item.coverUrl;
+    if (item.mode === 'kiosko' && item.country && item.code) {
+      const { YYYY, MM, DD } = getArgentinaDateParts(offsetDays);
+      return `https://img.kiosko.net/${YYYY}/${MM}/${DD}/${item.country}/${item.code}.750.jpg`;
+    }
+    if (item.mode === 'elterritorio') {
+      const days = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
+      const { dow } = getArgentinaDateParts(offsetDays);
+      return `https://cdn.elterritorio.com.ar/tapa/${days[dow] || 'lun'}/tapat.jpg`;
+    }
+    return null;
+  }
+
+  function renderEditorialCoverHtml(item, dateLabel) {
+    return `
+      <div class="tapa-editorial-cover">
+        <div class="tapa-masthead">
+          <div class="tapa-masthead-name">${esc(item.name)}</div>
+          <div class="tapa-masthead-date tabular-nums">${esc(dateLabel)}</div>
+        </div>
+        <div class="tapa-editorial-lines" aria-hidden="true">
+          <div class="tapa-line-bar strong" style="width:92%;"></div>
+          <div class="tapa-line-bar strong" style="width:74%;"></div>
+          <div class="tapa-line-bar" style="width:100%;"></div>
+          <div class="tapa-line-bar" style="width:86%;"></div>
+          <div class="tapa-line-bar" style="width:68%;"></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:var(--color-brand);text-align:center;">
+          ${esc(item.tagline || 'Ver edición impresa')} →
+        </div>
+      </div>`;
+  }
+
+  function openTapaModal(item, activeImgUrl, dateLabel) {
+    document.getElementById('tapa-modal-title').textContent = item.name;
+    document.getElementById('tapa-modal-sub').textContent = `${item.region} · Edición ${dateLabel}`;
+    const extLink = document.getElementById('tapa-modal-link');
+    extLink.href = item.url;
+    const body = document.getElementById('tapa-modal-body');
+    if (activeImgUrl) {
+      body.innerHTML = `<img class="tapa-modal-img" src="${esc(activeImgUrl)}" alt="Tapa de ${esc(item.name)}" />`;
+    } else {
+      body.innerHTML = `
+        <div style="width:100%;max-width:340px;aspect-ratio:3/4;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--color-border-subtle);">
+          ${renderEditorialCoverHtml(item, dateLabel)}
+        </div>
+        <p style="margin:0;font-size:var(--font-size-12);color:var(--color-text-secondary);text-align:center;">
+          Abrí la edición oficial de ${esc(item.name)} para ver la tapa completa del día.
+        </p>`;
+    }
+    document.getElementById('modal-tapa').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTapaModal() {
+    const modal = document.getElementById('modal-tapa');
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function renderTapasView() {
+    const sec = document.getElementById('view-tapas');
+    if (!sec) return;
+    const dateInfo = getArgentinaDateParts(state.tapasDayOffset);
+    const cats = [
+      { id: 'all', label: 'Todas' },
+      { id: 'provinciales', label: 'Provinciales TDF' },
+      { id: 'nacionales', label: 'Nacionales' },
+      { id: 'internacionales', label: 'Internacionales' },
+    ];
+    const groupsOrder = state.tapasCategory === 'all'
+      ? [
+          { key: 'provinciales', title: 'Diarios de Tierra del Fuego' },
+          { key: 'nacionales', title: 'Diarios Nacionales' },
+          { key: 'internacionales', title: 'Diarios Internacionales' },
+        ]
+      : [
+          {
+            key: state.tapasCategory,
+            title:
+              state.tapasCategory === 'provinciales'
+                ? 'Diarios de Tierra del Fuego'
+                : state.tapasCategory === 'nacionales'
+                ? 'Diarios Nacionales'
+                : 'Diarios Internacionales',
+          },
+        ];
+
+    const renderGroup = (g) => {
+      const items = state.tapas.filter((d) => d.category === g.key);
+      if (!items.length) return '';
+      return `
+        <div style="margin-bottom:1.25rem;">
+          <div class="city-group-header">
+            <h3 class="city-group-title">${esc(g.title)}</h3>
+            <span class="tabular-nums" style="font-size:var(--font-size-12);color:var(--color-text-secondary);">${items.length} diarios</span>
+          </div>
+          <div class="tapas-grid">
+            ${items
+              .map((item) => {
+                const imgToday = buildTapaCoverUrl(item, state.tapasDayOffset);
+                const imgPrev1 = item.mode === 'kiosko' ? buildTapaCoverUrl(item, state.tapasDayOffset + 1) : '';
+                const imgPrev2 = item.mode === 'kiosko' ? buildTapaCoverUrl(item, state.tapasDayOffset + 2) : '';
+                return `
+                  <article class="tapa-card">
+                    ${
+                      imgToday
+                        ? `<button class="tapa-media" type="button" data-tapa-id="${esc(item.id)}" aria-label="Ampliar tapa de ${esc(item.name)}">
+                            <img class="tapa-img" src="${esc(imgToday)}" data-fallback-1="${esc(imgPrev1)}" data-fallback-2="${esc(imgPrev2)}" data-tapa-img-id="${esc(item.id)}" alt="Tapa de ${esc(item.name)}" loading="lazy" />
+                          </button>`
+                        : `<a class="tapa-media" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir edición impresa de ${esc(item.name)}">
+                            ${renderEditorialCoverHtml(item, dateInfo.formatted)}
+                          </a>`
+                    }
+                    <div class="tapa-meta">
+                      <div class="tapa-name" title="${esc(item.name)}">${esc(item.name)}</div>
+                      <div class="tapa-foot">
+                        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.region)}</span>
+                        <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="tone-brand" style="display:inline-flex;align-items:center;gap:0.2rem;font-weight:600;flex-shrink:0;">Ver ${ICONS.ext}</a>
+                      </div>
+                    </div>
+                  </article>`;
+              })
+              .join('')}
+          </div>
+        </div>`;
+    };
+
+    sec.innerHTML = `
+      <div class="panel">
+        <div class="panel-header" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
+            <div>
+              <h2 class="section-title">Tapas de diarios</h2>
+              <p class="section-subtitle tabular-nums">Edición ${esc(dateInfo.formatted)} · Tocá cualquier portada para ampliarla</p>
+            </div>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              <button class="tool-btn ${state.tapasDayOffset === 0 ? 'active' : ''}" type="button" data-tapas-day="0">Hoy</button>
+              <button class="tool-btn ${state.tapasDayOffset === 1 ? 'active' : ''}" type="button" data-tapas-day="1">Ayer</button>
+              <button class="tool-btn ${state.tapasDayOffset === 2 ? 'active' : ''}" type="button" data-tapas-day="2">Anteayer</button>
+            </div>
+          </div>
+          <div class="chips-scroll">
+            ${cats
+              .map(
+                (c) => `<button class="chip ${state.tapasCategory === c.id ? 'active' : ''}" type="button" data-tapas-cat="${c.id}">${esc(c.label)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+        <div class="panel-body">
+          ${groupsOrder.map(renderGroup).join('')}
+        </div>
+      </div>`;
+
+    // Fallback automático si la tapa de hoy aún no fue subida: prueba ayer -> anteayer -> portada editorial
+    sec.querySelectorAll('img.tapa-img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const step = Number(img.dataset.errStep || '0');
+        if (step === 0 && img.dataset.fallback1) {
+          img.dataset.errStep = '1';
+          img.src = img.dataset.fallback1;
+        } else if (step <= 1 && img.dataset.fallback2) {
+          img.dataset.errStep = '2';
+          img.src = img.dataset.fallback2;
+        } else {
+          const item = state.tapas.find((d) => d.id === img.dataset.tapaImgId);
+          const parent = img.parentElement;
+          if (parent && item) {
+            parent.innerHTML = renderEditorialCoverHtml(item, dateInfo.formatted);
+          }
+        }
+      });
+    });
+  }
+
   function renderSavedView() {
     const sec = document.getElementById('view-saved');
     const savedList = state.rawArticles
@@ -2111,6 +2306,8 @@
     document.getElementById('reader-close-btn').addEventListener('click', closeReader);
     document.getElementById('modal-reader').addEventListener('click', (e) => { if (e.target.id === 'modal-reader') closeReader(); });
     document.getElementById('modal-search').addEventListener('click', (e) => { if (e.target.id === 'modal-search') closeGlobalSearch(); });
+    document.getElementById('tapa-modal-close')?.addEventListener('click', closeTapaModal);
+    document.getElementById('modal-tapa')?.addEventListener('click', (e) => { if (e.target.id === 'modal-tapa') closeTapaModal(); });
 
     document.getElementById('reader-save-btn').addEventListener('click', () => {
       if (!state.activeReaderId) return;
@@ -2182,6 +2379,28 @@
         }
         return;
       }
+      const tapaCat = e.target.closest('[data-tapas-cat]');
+      if (tapaCat) {
+        state.tapasCategory = tapaCat.dataset.tapasCat;
+        renderTapasView();
+        return;
+      }
+      const tapaDay = e.target.closest('[data-tapas-day]');
+      if (tapaDay) {
+        state.tapasDayOffset = Number(tapaDay.dataset.tapasDay) || 0;
+        renderTapasView();
+        return;
+      }
+      const tapaTrigger = e.target.closest('[data-tapa-id]');
+      if (tapaTrigger) {
+        const item = state.tapas.find((d) => d.id === tapaTrigger.dataset.tapaId);
+        if (item) {
+          const imgEl = tapaTrigger.querySelector('img.tapa-img');
+          const dateInfo = getArgentinaDateParts(state.tapasDayOffset);
+          openTapaModal(item, imgEl ? imgEl.currentSrc || imgEl.src : null, dateInfo.formatted);
+        }
+        return;
+      }
       const latestCat = e.target.closest('[data-latest-cat]');
       if (latestCat) {
         state.latestCat = latestCat.dataset.latestCat;
@@ -2242,6 +2461,7 @@
         openGlobalSearch();
       } else if (e.key === 'Escape') {
         closeSidebar();
+        closeTapaModal();
         closeReader();
         closeGlobalSearch();
       }

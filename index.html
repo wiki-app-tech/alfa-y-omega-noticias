@@ -167,6 +167,11 @@
           <span id="sidebar-alerts-badge" class="count-badge tabular-nums" hidden>0</span>
         </button>
 
+        <button class="sidebar-nav-btn" type="button" data-nav="tapas">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="11" y2="12"/><line x1="7" y1="16" x2="11" y2="16"/><rect x="13" y="12" width="4" height="4"/></svg>
+          <span class="sidebar-nav-text">Tapas de diarios</span>
+        </button>
+
         <!-- Carpetas personales con submenú (mínimo 3 + permitir agregar nuevas) -->
         <div class="sidebar-submenu-group">
           <button id="btn-sidebar-folders-toggle" class="sidebar-nav-btn" type="button" aria-expanded="true" aria-controls="sidebar-folders-submenu">
@@ -272,6 +277,9 @@
         <section id="automation-center-section" aria-label="Automatizaciones y fuentes oficiales"></section>
       </div>
 
+      <!-- VISTA 4: TAPAS DE DIARIOS -->
+      <section id="view-tapas" class="view-stack" hidden aria-label="Tapas de diarios"></section>
+
       <!-- VISTA GUARDADAS / LEER MÁS TARDE -->
       <section id="view-saved" hidden></section>
 
@@ -321,6 +329,23 @@
         </div>
       </div>
       <div id="global-search-results" class="modal-scroll" style="padding:0;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL ZOOM TAPA DE DIARIO -->
+  <div id="modal-tapa" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tapa-modal-title" hidden>
+    <div class="modal-card tapa-modal-card">
+      <div class="modal-head">
+        <div style="min-width:0;flex:1 1 160px;">
+          <div id="tapa-modal-title" style="font-size:var(--font-size-16);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+          <div id="tapa-modal-sub" class="tabular-nums" style="font-size:var(--font-size-12);color:var(--color-text-secondary);"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;">
+          <a id="tapa-modal-link" class="tool-btn primary" href="#" target="_blank" rel="noopener noreferrer">Edición original</a>
+          <button id="tapa-modal-close" class="tool-btn" type="button" aria-label="Cerrar">&times;</button>
+        </div>
+      </div>
+      <div id="tapa-modal-body" class="modal-scroll tapa-modal-body"></div>
     </div>
   </div>
 
